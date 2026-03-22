@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imagen</title>
+    <meta name="author" content="Darío David Molina">
+    <link rel="stylesheet" href="style.css">
+
+
+<!-- === ESTE ID ENVUELVE TODO PARA EL BUTTON PDF (DESCARGA) === -->
+<div id="informe">informe</div>
+
+<body>
+
+    <!-- === HEADER - (ENCABEZADO PRINCIPAL) === -->
+    <div class="header">
+        <div class="header-top">
+            <div class="header-logos">
+                <div class="logo-section">
+                    <div class="logo-item">
+                        <div class="logo-placeholder"></div>
+                        <div class="encabezado">
+                            <img src="IMAGENES/logo_secretaría_blanco.png" alt="Ministerio de Economía"  style="width:400px; height:auto;">
+                            <img src="IMAGENES/logo CNRT blanco.png" alt="CNRT" style="width:200px; height:auto;">
+                        </div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-placeholder"></div>
+                        <div class="logo-text">
+                        </div>
+                    </div>
+                </div>
+                <div class="logo-cnrt">
+                </div>
+            </div>
+        </div>
+        <h1>Resumen Plan Verano</h1>
+        
+        <p>Controles realizados con PDA.</p>
+
+        <!-- === Boton de fechas y botón Generar Informe === -->
+        <div class="container-filtro">
+            <div class="campo">
+                <label for="desde">Desde:</label>
+                <input type="date" id="desde">
+            </div>
+
+            <div class="campo">
+                <label for="hasta">Hasta:</label>
+                <input type="date" id="hasta">
+            </div>
+
+            <button class="btn-informe" onclick="generarInforme()">
+                Generar Informe
+            </button>
+
+             <button class="btn-informe" onclick="descargarPDF()">
+        Descargar PDF
+    </button>
+        </div>
+
+        <!-- SECCION DE VEHICULOS CONTROLADOS === -->
+
+<!-- === VEHICULOS CONTROLADOS === -->
+<div class="control-item">
+
+    <!-- ============================= -->
+<!-- VEHICULOS CONTROLADOS NUEVO -->
+<!-- ============================= -->
+
+<div class="vc-bloque">
+
+    <div class="vc-titulo">
+        Vehículos Controlados
+    </div>
+
+    <div class="vc-contenido">
+
+        <!-- IZQUIERDA -->
+        <div class="vc-izquierda">
+            <div class="vc-periodo">
+                Mediciones realizadas en función de los indicadores
+            </div>
+
+            <!-- BARRA -->
+
+            <div class="vc-barra-fondo">
+    <div class="vc-barra-color cargas" id="barra_cargas">
+        65%
+    </div>
+</div>
+
+<div class="vc-barra-fondo">
+    <div class="vc-barra-color pasajeros" id="barra_pasajeros">
+        35%
+    </div>
+</div>
+
+            <div class="vc-numeros">
+
+                <span id="vc_cargas">000</span> un.
+                &nbsp;&nbsp;&nbsp;
+                <span id="vc_pasajeros">000</span> un.
+
+            </div>
+
+        </div>
+
+
+        <!-- DERECHA -->
+
+        <div class="vc-derecha">
+
+            <div class="vc-grafico">
+
+                <canvas id="grafico-vc"></canvas>
+
+                <div class="vc-centro">
+
+                    <div id="vc_total" class="vc-total">
+                        0
+                    </div>
+
+                    <div class="vc-sub">
+                        Total VC 100%
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="vc-detalles">
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+        <!-- === SECCION DE ACTAS LABRADAS === -->
+
+        <div class="seccion-titulo">Actas labradas</div>
+        
+        <!-- === ACTAS LABRADAS === -->
+        <div class="control-item">
+
+            <div class="item-icon">
+                <img src="IMAGENES/actas_PDA_azul.png" alt="Actas Labradas" width="200" height="210">
+                <div class="item-numero" id="actas_total">00</div>
+            </div>
+
+            
+            <div class="item-detalles">
+
+                <!-- === CARGAS (ACTAS LABRADAS) === -->
+                <div class="detalle">
+                    <div class="detalle-label">Trasporte de Cargas</div>
+                    <img src="IMAGENES/Actas_trans_cargas_azul.png" width="100" height="90">
+                    <div class="detalle-valor">000</div>
+                    <div class="detalle-porcentaje">000%</div>
+                    <div style="margin-top: 10px;">
+                        <span class="organismo gftau">000 (00%)</span>
+                        <span class="organismo gftau">000 (00%)</span>
+                    </div>
+
+                    <!-- GRAFICO -->
+                    <div class="grafico-mini">
+                    <canvas id="grafico-actas"></canvas>
+                    </div>
+
+                </div>
+                <div class="detalle">
+                    <div class="detalle-label">Trasporte de Pasajeros</div>
+                    <!-- GRAFICO -->
+                    <div class="grafico-mini">
+                    <canvas id="grafico-pasajeros"></canvas>
+                    </div>
+
+                    <img src="IMAGENES/Actas_trans_pas_azul.png" width="100" height="90">
+                    <div class="detalle-valor">000</div>
+                    <div class="detalle-porcentaje">000%</div>
+                    <div style="margin-top: 10px;">
+                        <span class="organismo sfdr">000 (00%)</span>
+                        <span class="organismo sfdr">000 (00%)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Sección - Retenciones === -->
+        <div class="seccion-titulo">Retenciones</div>
+        
+        <!-- === Retenciones === -->
+        <div class="control-item">
+            <div class="item-icon">
+                <img src="IMAGENES/retencion_PDA_azul.png" alt="Retenciones" width="200" height="210">
+                <div class="item-numero" id="ret_total">--</div>
+            </div>
+            <div class="item-detalles">
+                <div class="detalle">
+                    <img src="IMAGENES/RETENIDOS_trans_cargas_azul.png" width="100" height="90">
+                    <div class="detalle-label">GFTAU</div>
+                    <div class="detalle-valor">00</div>
+                    <div class="detalle-porcentaje">000%</div>
+                    <div style="margin-top: 10px;">
+                        <span class="organismo gftau">000 (00%)</span>
+                        <span class="organismo gftau">000 (00%)</span>
+                    </div>
+                </div>
+                <div class="detalle">
+                    <img src="IMAGENES/RETENIDOS_trans_pas_azul.png" width="100" height="90">
+                    <div class="detalle-label">SFDR</div>
+                    <div class="detalle-valor">00</div>
+                    <div class="detalle-porcentaje">000%</div>
+                    <div style="margin-top: 10px;">
+                        <span class="organismo sfdr">000 (00%)</span>
+                        <span class="organismo sfdr">000 (00%)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Sección - Conductores Desafectados 2 cajas) === -->
+        <div class="seccion-titulo">Conductores Desafectados</div>
+
+        <!-- === Contenedor dos cajas - (izquierda: Conductores / derecha: Retenciones) === -->
+        <div class="two-boxes">
+
+            <!-- Caja: Conductores Desafectados (lado izquierdo) -->
+            <div class="control-item">
+                <div class="item-icon">
+                    <img src="IMAGENES/retencion_azul.png" alt="Conductores Desafectados" width="200" height="210">
+                    <div class="item-numero">00</div>
+                </div>
+                <div class="item-detalles">
+                    <div class="detalle">
+                        <div class="detalle-label">GFTAU</div>
+                        <div class="detalle-valor">00</div>
+                        <div class="detalle-porcentaje">00.00%</div>
+                        <div style="margin-top: 10px;">
+                            <span class="organismo gftau">000 (00%)</span>
+                            <span class="organismo gftau">000 (00%)</span>
+                        </div>
+                    </div>
+                    <div class="detalle">
+                        <div class="detalle-label">SFDR</div>
+                        <div class="detalle-valor">00</div>
+                        <div class="detalle-porcentaje">0000%</div>
+                        <div style="margin-top: 10px;">
+                            <span class="organismo sfdr">000 (00%)</span>
+                            <span class="organismo sfdr">000 (00%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caja: Retenciones (lado derecho) - contiene los dos cuadritos internos -->
+            <div class="control-item">
+                <div class="item-icon">
+                </div>
+                <div class="item-detalles">
+
+                    <!-- Alcoholemia y Sustancias -->
+                    <div class="detalle inner-box">
+                        <img src="IMAGENES/alcoholimetro_azul.png"  width="100" height="90">
+                        <div class="detalle-label">Alcoholemia Positiva</div>
+                        <div class="detalle-valor" id="alc_pos">00</div>
+                    </div>
+
+                    <div class="detalle inner-box">
+                        <img src="IMAGENES/Sustancias_azul.png" width="100" height="90">
+                        <div class="detalle-label">Sustancias Positivas</div>
+                        <div class="detalle-valor" id="sus_pos">00</div>
+                    </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===TABLA DE REGIONES=== -->
+        <div class="tabla-regiones">
+            <table>
+                <thead>
+                    <tr>
+                        <th colspan="2">RESUMEN POR REGIÓN</th>
+                        <th colspan="3">CARGAS</th>
+                        <th colspan="3">PASAJEROS</th>
+                        <th colspan="3">TOTAL</th>
+                    </tr>
+                    <tr>
+                        <th>REGIÓN</th>
+                        <th>DESCRIPCIÓN</th>
+                        <th>VC</th>
+                        <th>ACTAS</th>
+                        <th>RET</th>
+                        <th>VC</th>
+                        <th>ACTAS</th>
+                        <th>RET</th>
+                        <th>VC</th>
+                        <th>ACTAS</th>
+                        <th>RET</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="region-label">AMBA</td>
+                        <td class="region-label">TOTAL AMBA</td>
+
+                        <td id="amba_cargas_vc">0</td>
+                        <td id="amba_cargas_actas">0</td>
+                        <td id="amba_cargas_ret">0</td>
+
+                        <td id="amba_pasajeros_vc">0</td>
+                        <td id="amba_pasajeros_actas">0</td>
+                        <td id="amba_pasajeros_ret">0</td>
+
+                        <td id="amba_total_vc">0</td>
+                        <td id="amba_total_actas">0</td>
+                        <td id="amba_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">COSTA</td>
+                        <td class="region-label">TOTAL COSTA ATLÁNTICA</td>
+
+                        <td id="costa_cargas_vc">0</td>
+                        <td id="costa_cargas_actas">0</td>
+                        <td id="costa_cargas_ret">0</td>
+
+                        <td id="costa_pasajeros_vc">0</td>
+                        <td id="costa_pasajeros_actas">0</td>
+                        <td id="costa_pasajeros_ret">0</td>
+
+                        <td id="costa_total_vc">0</td>
+                        <td id="costa_total_actas">0</td>
+                        <td id="costa_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">BA</td>
+                        <td class="region-label">TOTAL BUENOS AIRES</td>
+
+                        <td id="ba_cargas_vc">0</td>
+                        <td id="ba_cargas_actas">0</td>
+                        <td id="ba_cargas_ret">0</td>
+
+                        <td id="ba_pasajeros_vc">0</td>
+                        <td id="ba_pasajeros_actas">0</td>
+                        <td id="ba_pasajeros_ret">0</td>
+
+                        <td id="ba_total_vc">0</td>
+                        <td id="ba_total_actas">0</td>
+                        <td id="ba_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">CEN</td>
+                        <td class="region-label">TOTAL CENTRO</td>
+
+                        <td id="cen_cargas_vc">0</td>
+                        <td id="cen_cargas_actas">0</td>
+                        <td id="cen_cargas_ret">0</td>
+
+                        <td id="cen_pasajeros_vc">0</td>
+                        <td id="cen_pasajeros_actas">0</td>
+                        <td id="cen_pasajeros_ret">0</td>
+
+                        <td id="cen_total_vc">0</td>
+                        <td id="cen_total_actas">0</td>
+                        <td id="cen_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">CUY</td>
+                        <td class="region-label">TOTAL CUYO</td>
+
+                        <td id="cuy_cargas_vc">0</td>
+                        <td id="cuy_cargas_actas">0</td>
+                        <td id="cuy_cargas_ret">0</td>
+
+                        <td id="cuy_pasajeros_vc">0</td>
+                        <td id="cuy_pasajeros_actas">0</td>
+                        <td id="cuy_pasajeros_ret">0</td>
+
+                        <td id="cuy_total_vc">0</td>
+                        <td id="cuy_total_actas">0</td>
+                        <td id="cuy_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">NEA</td>
+                        <td class="region-label">TOTAL NEA</td>
+
+                        <td id="nea_cargas_vc">0</td>
+                        <td id="nea_cargas_actas">0</td>
+                        <td id="nea_cargas_ret">0</td>
+
+                        <td id="nea_pasajeros_vc">0</td>
+                        <td id="nea_pasajeros_actas">0</td>
+                        <td id="nea_pasajeros_ret">0</td>
+
+                        <td id="nea_total_vc">0</td>
+                        <td id="nea_total_actas">0</td>
+                        <td id="nea_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">NOA</td>
+                        <td class="region-label">TOTAL NOA</td>
+
+                        <td id="noa_cargas_vc">0</td>
+                        <td id="noa_cargas_actas">0</td>
+                        <td id="noa_cargas_ret">0</td>
+
+                        <td id="noa_pasajeros_vc">0</td>
+                        <td id="noa_pasajeros_actas">0</td>
+                        <td id="noa_pasajeros_ret">0</td>
+
+                        <td id="noa_total_vc">0</td>
+                        <td id="noa_total_actas">0</td>
+                        <td id="noa_total_ret">0</td>
+                        </tr>
+
+                        <tr>
+                        <td class="region-label">PAT</td>
+                        <td class="region-label">TOTAL PATAGONIA</td>
+
+                        <td id="pat_cargas_vc">0</td>
+                        <td id="pat_cargas_actas">0</td>
+                        <td id="pat_cargas_ret">0</td>
+
+                        <td id="pat_pasajeros_vc">0</td>
+                        <td id="pat_pasajeros_actas">0</td>
+                        <td id="pat_pasajeros_ret">0</td>
+
+                        <td id="pat_total_vc">0</td>
+                        <td id="pat_total_actas">0</td>
+                        <td id="pat_total_ret">0</td>
+                        </tr>
+
+                        <tr class="total-row">
+
+                        <td colspan="2">TOTAL CNRT</td>
+
+                        <td id="total_cargas_vc">0</td>
+                        <td id="total_cargas_actas">0</td>
+                        <td id="total_cargas_ret">0</td>
+
+                        <td id="total_pasajeros_vc">0</td>
+                        <td id="total_pasajeros_actas">0</td>
+                        <td id="total_pasajeros_ret">0</td>
+
+                        <td id="total_vc">0</td>
+                        <td id="total_actas">0</td>
+                        <td id="total_ret">0</td>
+
+                        </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <!-- GRÁFICO DE BARRAS 1: VEHÍCULOS CONTROLADOS, ACTAS LABRADAS Y RETENCIONES -->
+        
+        <div class="grafico-barras">
+            <h3>Vehículos controlados, actas labradas y retenciones</h3>
+            <canvas id="graficoRegiones"></canvas>
+        </div>
+  
+        </div>
+
+        <!-- GRÁFICO DE BARRAS 2: ACTAS LABRADAS Y RETENCIONES (PORCENTAJES) -->
+        <div class="grafico-barras">
+            <h3>Actas labradas sobre Vehículos controlados y Retenciones sobre actas labradas</h3>
+            <p style="margin-bottom: 30px;"></p>
+            
+            
+        </div>
+
+
+        <!-- PANEL DE INDICADORES POR HITOS JURÍDICOS -->
+        <div class="panel">
+            <h2>HITOS</h2>
+
+            <div class="kpi">
+                <div>
+                    <h3>Alcoholemia Positiva</h3>
+                    <span id="alcPos">0</span>
+                </div>
+
+                <div>
+                    <h3>Sustancias Positivas</h3>
+                    <span id="susPos">0</span>
+                </div>
+
+                <div>
+                    <h3>Retenciones Alcohol</h3>
+                    <span id="retAlc">0</span>
+                </div>
+
+                <div>
+                    <h3>Retenciones Sustancias</h3>
+                    <span id="retSus">0</span>
+                </div>
+            </div>
+
+            <div class="metodologia">
+                <strong>Criterio aplicado:</strong>
+                <p id="metodo"></p>
+            </div>
+        </div>
+
+        <!-- MAPA DE RETENCIONES - SECCIÓN COLAPSABLE -->
+
+        <div class="seccion-mapa-retenciones" id="seccion-mapa">
+            <button class="boton-expandir" onclick="toggleMapa()">
+
+                <!-- ================= MAPA POR REGIONES ================= -->
+
+                <span>📍 Mapa de Hitos</span>
+                <span id="icono-expandir">▼</span>
+            </button>
+            
+            <div id="contenedor-mapa" class="contenedor-mapa-oculto">
+                <div class="filtros-mapa">
+                    <div class="grupo-filtro">
+                        <label for="filtro-region">Región:</label>
+                        <select id="filtro-region">
+                            <option>AMBA</option>
+                            <option>COSTA</option>
+                            <option>CEN</option>
+                            <option>CUY</option>
+                            <option>NEA</option>
+                            <option>NOA</option>
+                            <option>PAT</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-filtro">
+                        <label for="filtro-tipo">Tipo de Incidencia:</label>
+                        <select id="filtro-tipo">
+                            <option>TODOS</option>
+                            <option>ALCOHOLEMIA</option>
+                            <option>SUSTANCIA</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-filtro">
+                        <span class="contador-hitos">Hitos encontrados: <strong id="contador">0</strong></span>
+                    </div>
+                </div>
+
+                <div class="area-mapa">
+
+    <div class="mapa-regiones-contenedor">
+
+        <img src="IMAGENES/CNRTmaparegiones.png" class="mapa-regiones-img">
+
+    </div>
+
+</div>
+
+                <div class="definicion-hito">
+                    <h3>Definición de Hito Crítico</h3>
+                    <p>Cada punto en el mapa representa un evento con relevancia jurídica:</p>
+                    <ul>
+                        <li><strong>Alcoholemia positiva:</strong> Validada por medición técnica con resultado de infracción</li>
+                        <li><strong>Detección de sustancias:</strong> Identificación de psicoactivos en análisis de control</li>
+                        <li><strong>Retención efectiva:</strong> Retención del vehículo o desafectación del conductor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Footer - .footer (Información institucional y créditos) === -->
+        <div class="footer">
+            <p>Área de departamento operativo
+                , Subdelegación Fiscalización de Delegaciones Regionales</p>
+            <p>&copy; 2026 CNRT - Control del Transporte</p>
+        </div>
+    </div>
+
+
+<script>
+
+    // =============================
+// CONVERTIR FECHA
+// =============================
+
+function convertirFecha(fechaStr){
+
+    if(!fechaStr) return null;
+
+    // yyyy-mm-dd
+    if(fechaStr.includes("-")){
+
+        const partes = fechaStr.split("-");
+
+        return new Date(
+            partes[0],
+            partes[1] - 1,
+            partes[2]
+        );
+    }
+
+    // dd/mm/yyyy
+    if(fechaStr.includes("/")){
+
+        const partes = fechaStr.split("/");
+
+        return new Date(
+            partes[2],
+            partes[1] - 1,
+            partes[0]
+        );
+    }
+
+    return null;
+}
+
+async function generarInforme() {
+
+    console.log("Generando informe...");
+
+    try {
+
+        // Leer datos.json
+        const response = await fetch("datos.json");
+        const data = await response.json();
+
+        const registros = data.registros;
+
+        // ===== NUEVO =====
+        const totalVehiculosJSON = data.metadata.total_registros;
+        const totalCargasJSON = data.metadata.total_cargas;
+        const totalPasajerosJSON = data.metadata.total_pasajeros;
+
+        const porcCargasJSON = data.metadata.porc_cargas;
+        const porcPasajerosJSON = data.metadata.porc_pasajeros;
+        // =================
+
+
+        // Obtener fechas seleccionadas
+        const fechaDesde = document.getElementById("fecha_desde").value;
+        const fechaHasta = document.getElementById("fecha_hasta").value;
+
+
+        // MOSTRAR PERIODO
+
+        if (fechaDesde && fechaHasta) {
+
+            document.getElementById("periodoInforme").innerText =
+                "PERÍODO: " + fechaDesde + " al " + fechaHasta;
+
+        }
+
+
+        // Filtrar por fecha
+
+        const filtrados = registros.filter(r => {
+
+            if (!fechaDesde || !fechaHasta) return true;
+
+            const fechaRegistro = convertirFecha(r.fecha);
+
+            return fechaRegistro >= new Date(fechaDesde) &&
+                   fechaRegistro <= new Date(fechaHasta);
+
+        });
+
+
+        // TOTAL FILTRADO
+
+        const total = filtrados.length;
+
+        document.getElementById("vc_total").innerText = total;
+
+
+        // ===== MOSTRAR CARGAS Y PASAJEROS DESDE JSON =====
+
+        if (document.getElementById("vc_cargas")) {
+            document.getElementById("vc_cargas").innerText = totalCargasJSON;
+        }
+
+        if (document.getElementById("vc_pasajeros")) {
+            document.getElementById("vc_pasajeros").innerText = totalPasajerosJSON;
+        }
+
+
+        // ===== MOSTRAR PORCENTAJES =====
+
+        if (document.getElementById("porc_cargas")) {
+            document.getElementById("porc_cargas").innerText =
+                porcCargasJSON + "%";
+        }
+
+        if (document.getElementById("porc_pasajeros")) {
+            document.getElementById("porc_pasajeros").innerText =
+                porcPasajerosJSON + "%";
+        }
+
+
+        console.log("Total filtrado:", total);
+
+    }
+
+    catch (error) {
+
+        console.error("Error:", error);
+
+        alert("Error al generar informe");
+
+    }
+
+}
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+
+////////////////////////////////////////////////////////////
+// VARIABLES GLOBALES
+////////////////////////////////////////////////////////////
+
+let datosGlobales = null;
+let filtroActualTipo = "TODOS";
+
+
+////////////////////////////////////////////////////////////
+// CARGAR DATOS DESDE JSON
+////////////////////////////////////////////////////////////
+
+async function cargarDatos() {
+
+    try {
+
+        const response = await fetch("datos.json");
+        const data = await response.json();
+
+        datosGlobales = data;
+
+        //////////////////////////////////////////////////////
+        // VEHICULOS CONTROLADOS
+        //////////////////////////////////////////////////////
+
+        if(document.getElementById("vc_total"))
+            document.getElementById("vc_total").textContent =
+            (data.metadata?.total_registros ?? 0).toLocaleString("es-AR");
+
+
+        //////////////////////////////////////////////////////
+        // ACTAS
+        //////////////////////////////////////////////////////
+
+        if(document.getElementById("actas_total"))
+            document.getElementById("actas_total").textContent =
+            (data.actas?.total ?? 0).toLocaleString("es-AR");
+
+        if(document.getElementById("actas_gftau"))
+            document.getElementById("actas_gftau").textContent =
+            (data.actas?.gftau ?? 0).toLocaleString("es-AR");
+
+        if(document.getElementById("actas_sfdr"))
+            document.getElementById("actas_sfdr").textContent =
+            (data.actas?.sfdr ?? 0).toLocaleString("es-AR");
+
+        //////////////////////////////////////////////////////
+        // RETENCIONES
+        //////////////////////////////////////////////////////
+
+        if(document.getElementById("ret_total"))
+            document.getElementById("ret_total").textContent =
+            (data.retenciones?.total ?? 0).toLocaleString("es-AR");
+
+
+        //////////////////////////////////////////////////////
+        // INCIDENCIAS
+        //////////////////////////////////////////////////////
+
+        const incidencias = data.incidencias || {};
+
+        if(document.getElementById("alcPos"))
+            document.getElementById("alcPos").textContent =
+            incidencias.alcoholemia_positiva ?? 0;
+
+        if(document.getElementById("sustancias_positivas"))
+            document.getElementById("sustancias_positivas").textContent =
+            incidencias.sustancias_positivas ?? 0;
+
+        if(document.getElementById("retAlc"))
+            document.getElementById("retAlc").textContent =
+            incidencias.retenciones_alcoholemia ?? 0;
+
+        if(document.getElementById("retSus"))
+            document.getElementById("retSus").textContent =
+            incidencias.retenciones_sustancias ?? 0;
+
+
+        //////////////////////////////////////////////////////
+        // DUPLICADOS VISUALES (SI EXISTEN)
+        //////////////////////////////////////////////////////
+
+        if(document.getElementById("alc_pos"))
+            document.getElementById("alc_pos").textContent =
+            incidencias.alcoholemia_positiva ?? 0;
+
+        if(document.getElementById("sus_pos"))
+            document.getElementById("sus_pos").textContent =
+            incidencias.sustancias_positivas ?? 0;
+
+        if(document.getElementById("alc_ret"))
+            document.getElementById("alc_ret").textContent =
+            incidencias.retenciones_alcoholemia ?? 0;
+
+        if(document.getElementById("sus_ret"))
+            document.getElementById("sus_ret").textContent =
+            incidencias.retenciones_sustancias ?? 0;
+
+        // Crear gráfico de vehículos
+        crearGraficoVehiculos(data);
+
+    }
+
+    catch (error) {
+        console.error("Error cargando datos:", error);
+    }
+
+}
+
+////////////////////////////////////////////////////////////
+// funcion para crear gráfico de vehículos controlados (doughnut)
+////////////////////////////////////////////////////////////
+function crearGraficoVC(){
+
+    const ctx = document.getElementById("grafico-vc");
+
+    if(!ctx) return;
+
+    new Chart(ctx,{
+        type:"doughnut",
+        data:{
+            labels:["Total"],
+            datasets:[{
+                data:[100],
+                backgroundColor:["#1f2a44"]
+            }]
+        },
+        options:{
+            cutout:"70%",
+            plugins:{
+                legend:{display:false}
+            }
+        }
+    });
+
+}
+
+
+////////////////////////////////////////////////////////////
+// CREAR GRÁFICO DE VEHÍCULOS
+////////////////////////////////////////////////////////////
+
+function crearGraficoVehiculos(data){
+
+    const ctx = document.getElementById('graficoRegiones');
+    if(!ctx) return;
+
+    new Chart(ctx,{
+        type:'line',
+        data:{
+            labels:data.grafico_fechas || [],
+            datasets:[{
+                label:'Vehículos controlados',
+                data:data.grafico_valores || [],
+
+                borderColor:'#3fb6ad',
+                backgroundColor:'rgba(63,182,173,0.45)',
+
+                fill:true,
+                tension:0.4,
+                pointRadius:4,
+                pointBackgroundColor:'#3fb6ad'
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{
+                legend:{
+                    labels:{
+                        color:'#e8e8e8'
+                    }
+                }
+            },
+            scales:{
+                x:{
+                    ticks:{
+                        color:'#cfcfcf'
+                    },
+                    grid:{
+                        color:'rgba(255,255,255,0.05)'
+                    }
+                },
+                y:{
+                    ticks:{
+                        color:'#cfcfcf'
+                    },
+                    grid:{
+                        color:'rgba(255,255,255,0.05)'
+                    }
+                }
+            }
+        }
+    });
+
+}
+
+////////////////////////////////////////////////////////////
+// GRAFICO DONUT ACTAS
+////////////////////////////////////////////////////////////
+
+function crearGraficoActas(){
+
+const ctx = document.getElementById('grafico-actas');
+
+if(!ctx) return;
+
+new Chart(ctx,{
+type:'doughnut',
+data:{
+labels:['Cargas','Pasajeros'],
+datasets:[{
+data:[60,40],
+backgroundColor:[
+'#3b415f',
+'#4f6a8c'
+]
+}]
+},
+options:{
+cutout:'65%',
+plugins:{
+legend:{display:false}
+}
+}
+});
+
+}
+
+////////////////////////////////////////////////////////////
+// GRAFICO DONUT PASAJEROS
+////////////////////////////////////////////////////////////
+
+function crearGraficoPasajeros(){
+
+const ctx = document.getElementById('grafico-pasajeros');
+
+if(!ctx) return;
+
+new Chart(ctx,{
+type:'doughnut',
+data:{
+labels:['GFTAU','SFDR'],
+datasets:[{
+data:[70,30],
+backgroundColor:[
+'#3b415f',
+'#f1b51c'
+]
+}]
+},
+options:{
+cutout:'65%',
+plugins:{
+legend:{display:false}
+}
+}
+});
+
+}
+
+// =============================
+// DONUT VC CARGAS
+// =============================
+
+function crearGraficoVCCargas(){
+
+const ctx = document.getElementById("grafico-vc-cargas");
+
+if(!ctx) return;
+
+new Chart(ctx,{
+type:"doughnut",
+data:{
+labels:["GFTAU","Otros"],
+datasets:[{
+data:[70,30],
+backgroundColor:[
+"#2d4a87",
+"#8faadc"
+]
+}]
+},
+options:{
+cutout:"60%",
+plugins:{
+legend:{display:false}
+}
+}
+});
+
+}
+
+// =============================
+// DONUT VC PASAJEROS
+// =============================
+
+function crearGraficoVCPasajeros(){
+
+const ctx = document.getElementById("grafico-vc-pasajeros");
+
+if(!ctx) return;
+
+new Chart(ctx,{
+type:"doughnut",
+data:{
+labels:["SFDR","Otros"],
+datasets:[{
+data:[65,35],
+backgroundColor:[
+"#2d4a87",
+"#f1b51c"
+]
+}]
+},
+options:{
+cutout:"60%",
+plugins:{
+legend:{display:false}
+}
+}
+});
+
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    // Cargar datos JSON
+    if(typeof cargarDatos === "function")
+        cargarDatos();
+
+
+    // DONUT ACTAS
+    if(typeof crearGraficoActas === "function")
+        crearGraficoActas();
+
+
+    // DONUT PASAJEROS
+    if(typeof crearGraficoPasajeros === "function")
+        crearGraficoPasajeros();
+
+
+    // DONUT VEHICULOS CARGAS
+    if(typeof crearGraficoVCCargas === "function")
+        crearGraficoVCCargas();
+
+
+    // DONUT VEHICULOS PASAJEROS
+    if(typeof crearGraficoVCPasajeros === "function")
+        crearGraficoVCPasajeros();
+
+});
+
+// =============================
+// SCRIPT PARA DESCARGAR EL INFORME EN PDF
+// =============================
+async function descargarPDF(){
+
+    console.log("Generando PDF...");
+
+    const { jsPDF } = window.jspdf;
+
+    const informe = document.getElementById("informe");
+
+    if(!informe){
+        alert("No se encontró el informe");
+        return;
+    }
+
+    const canvas = await html2canvas(informe, {
+        scale: 2,
+        useCORS: true,
+        scrollY: -window.scrollY
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    const pageWidth = 210;
+    const pageHeight = 297;
+
+    const imgWidth = pageWidth;
+    const imgHeight = canvas.height * imgWidth / canvas.width;
+
+    let heightLeft = imgHeight;
+
+    let position = 0;
+
+    pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+
+    heightLeft -= pageHeight;
+
+    while (heightLeft > 0) {
+
+        position = heightLeft - imgHeight;
+
+        pdf.addPage();
+
+        pdf.addImage(
+            imgData,
+            "PNG",
+            0,
+            position,
+            imgWidth,
+            imgHeight
+        );
+
+        heightLeft -= pageHeight;
+    }
+
+    pdf.save("Informe_CNRT.pdf");
+
+}
+
+</script>
+
+</div>
+
+</body>
+
+</html>
