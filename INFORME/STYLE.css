@@ -148,9 +148,39 @@ button:hover{
 
 .vc-grafico{
     position:relative;
+    width:140px;
+    height:140px;
+}
+
+#grafico-vc{
+    width:140px !important;
+    height:140px !important;
+}
+
+.vc-grafico{
+    position:relative;
     width:300px;
     height:300px;
     margin:auto;
+}
+
+.grafico-mini{
+    width:120px;
+    height:120px;
+    position:relative;
+}
+
+.grafico-mini canvas{
+    width:100% !important;
+    height:100% !important;
+}
+
+.vc-centro{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
 }
 
 .vc-grafico canvas{
@@ -473,21 +503,32 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* ===== GRAFICOS DONUT EN DETALLES ===== */
 
+/* ===== DETALLE FLEX ===== */
+
 .detalle-flex{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:12px;
 }
 
+/* ===== CONTENEDOR DONUT ===== */
+
 .grafico-mini{
-    width:90px;
-    height:90px;
+    width:100px;
+    height:100px;
+    min-width:100px;
+    min-height:100px;
+    position:relative;
 }
+
+/* ===== CANVAS ===== */
 
 .grafico-mini canvas{
     width:100% !important;
     height:100% !important;
 }
+
+/* ===== ICONO + NUMERO ===== */
 
 .item-icon{
     display:flex;
@@ -495,16 +536,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     gap:12px;
 }
 
-/* GRAFICO DONUT */
-
-.grafico-mini{
-    width:100px;
-    height:100px;
-}
-
-.grafico-mini canvas{
-    width:100% !important;
-    height:100% !important;
+.item-numero{
+    font-size:48px;
+    font-weight:bold;
+    min-height:60px;
+    min-width:140px;
+    text-align:center;
 }
 .item-numero {
     /* === Item Number - .item-numero (Número grande en controles) === */

@@ -9,6 +9,7 @@ import os
 import re
 import unicodedata
 
+
 # =========================================================
 # FUNCION: NORMALIZAR TEXTO
 # Elimina tildes, convierte a minúsculas y limpia caracteres
@@ -137,6 +138,38 @@ def detectar_incidencia(fila):
 
     return None, None
 
+# =========================================================
+# FILTRO ARTICULOS 108 / 110 SEGUN TRANSPORTE
+# =========================================================
+
+def elegir_articulo(transporte, items):
+
+    t = str(transporte).lower()
+    infr = str(items)
+
+    tiene108 = "108" in infr
+    tiene110 = "110" in infr
+
+    if "carg" in t:
+        if tiene108:
+            return "108"
+        if tiene110:
+            return "110"
+
+    if "pasaj" in t:
+        if tiene110:
+            return "110"
+        if tiene108:
+            return "108"
+
+    if tiene108:
+        return "108"
+
+    if tiene110:
+        return "110"
+
+    return ""
+
 
 # =========================================================
 # BUSQUEDA AUTOMATICA DE ARCHIVOS EXCEL
@@ -187,7 +220,14 @@ for archivo in archivos_excel:
         if archivo.lower().endswith(".xls"):
             df_temp = pd.read_excel(archivo, engine="xlrd")
         else:
-            df_temp = pd.read_excel(archivo, engine="openpyxl")
+            df_temp = pd.read_excel(
+                archivo,
+                engine="openpyxl",
+                header=0,
+            )
+
+        df_temp = df_temp.loc[:, ~df_temp.columns.duplicated()]
+        df_temp = df_temp.dropna(how="all")
 
         filas = df_temp.shape[0]
 
@@ -220,6 +260,7 @@ print("TOTAL FINAL DF:", df.shape[0])
 # =========================================================
 
 df.columns = df.columns.str.strip().str.upper()
+df = df.loc[:, ~df.columns.duplicated()]
 
 print("\nCOLUMNAS:")
 for c in df.columns:
@@ -259,38 +300,39 @@ for _, fila in df.iterrows():
     longitud = convertir_dms_a_decimal(fila.get("LONGITUD"))
 
     transporte = str(fila.get("TRANSPORTE", ""))
-    tipo_carga = str(fila.get("TIPO CARGA", ""))
+    texto_transporte = transporte.lower()
+
+    articulo_filtrado = elegir_articulo(transporte, items_infraccion)
+
     tipo_incidencia, fuente = detectar_incidencia(fila)
 
     dominios = {
-            str(fila.get("DOMINIO", "")).strip(),
-            str(fila.get("DOMINIO2", "")).strip(),
-            str(fila.get("DOMINIO3", "")).strip(),
+        str(fila.get("DOMINIO", "")).strip(),
+        str(fila.get("DOMINIO2", "")).strip(),
+        str(fila.get("DOMINIO3", "")).strip(),
     }
 
-    for dominio in dominios:
+    dominios_validos = [
+        d for d in dominios
+        if d and d.lower() != "nan"
+    ]
 
-        if not dominio or dominio.lower() == "nan":
-            continue
+    es_retencion = retiene in ["SI", "SÍ"]
 
-        es_retencion = retiene in ["SI", "SÍ"]
+    # CONTADORES (una sola vez por fila)
 
-        # =====================
-        # CONTADORES
-        # =====================
+    if "carg" in texto_transporte:
+        total_cargas += 1
 
-        if "carg" in texto_transporte:
-            total_cargas += 1
+    if "pasaj" in texto_transporte:
+        total_pasajeros += 1
 
-        if "pasaj" in texto_transporte:
-            total_pasajeros += 1
+    if es_retencion:
+        total_retenciones += 1
 
-        if es_retencion:
-            total_retenciones += 1
+    # REGISTROS (uno por dominio válido)
 
-        # =====================
-        # REGISTRO
-        # =====================
+    for dominio in dominios_validos:
 
         registros.append({
             "fecha": fecha,
@@ -298,31 +340,35 @@ for _, fila in df.iterrows():
             "regional": regional,
             "lugar": lugar,
             "dominio": dominio,
-            "acta": acta,
+            "transporte": transporte,
+            "items": items_infraccion,
+            "articulo": articulo_filtrado,
             "retiene": retiene,
             "incidencia": tipo_incidencia,
             "lat": latitud,
-            "lon": longitud,
-            "transporte": transporte,
-            "items": items_infraccion
+            "lon": longitud
         })
 
         # =====================
-        # INCIDENCIAS (CORREGIDO)
+        # INCIDENCIAS
         # =====================
 
         if tipo_incidencia:
 
             detalles_incidencias.append({
+
                 "fecha": fecha,
                 "regional": regional,
                 "lugar": lugar,
                 "dominio": dominio,
+
                 "latitud": latitud,
                 "longitud": longitud,
+
                 "tipo": tipo_incidencia,
                 "fuente": fuente,
                 "acta_obs": acta,
+
                 "retiene": es_retencion
             })
 
@@ -342,7 +388,7 @@ for _, fila in df.iterrows():
 
 
         # =====================
-        # INCIDENCIAS (CORREGIDO)
+        # INCIDENCIAS
         # =====================
 
         if tipo_incidencia:

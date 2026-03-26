@@ -110,10 +110,10 @@
 
         <!-- DERECHA -->
 
-        <div class="vc-derecha">
+        <div class="vc-grafico">
 
             <div class="vc-grafico">
-
+                <div class="grafico-mini"></div>
                 <canvas id="grafico-vc"></canvas>
 
                 <div class="vc-centro">
@@ -586,7 +586,7 @@
 
 <script>
 
-    // =============================
+// =============================
 // CONVERTIR FECHA
 // =============================
 
@@ -825,6 +825,17 @@ async function cargarDatos() {
         // Crear gráfico de vehículos
         crearGraficoVehiculos(data);
 
+        // =========================
+        // CREAR DONUT VC
+        // =========================
+
+        const cargas = data.metadata?.total_cargas ?? 0;
+        const pasajeros = data.metadata?.total_pasajeros ?? 0;
+
+        
+
+        crearGraficoVC(cargas, cargas + pasajeros);
+
     }
 
     catch (error) {
@@ -836,31 +847,55 @@ async function cargarDatos() {
 ////////////////////////////////////////////////////////////
 // funcion para crear gráfico de vehículos controlados (doughnut)
 ////////////////////////////////////////////////////////////
-function crearGraficoVC(){
+let graficoVC = null;
 
-    const ctx = document.getElementById("grafico-vc");
+function crearGraficoVC(valor = 0, total = 100){
 
-    if(!ctx) return;
+    const canvas = document.getElementById("grafico-vc");
 
-    new Chart(ctx,{
+    if(!canvas) {
+        console.log("No existe canvas grafico-vc");
+        return;
+    }
+
+    const ctx = canvas.getContext("2d");
+
+    const resto = Math.max(total - valor, 0);
+
+    // destruir si ya existe
+    if(graficoVC){
+        graficoVC.destroy();
+    }
+
+    graficoVC = new Chart(ctx,{
+
         type:"doughnut",
+
         data:{
-            labels:["Total"],
+            labels:["Cargas","Pasajeros"],
             datasets:[{
-                data:[100],
-                backgroundColor:["#1f2a44"]
+                data:[valor, resto],
+                backgroundColor:[
+                    "#1f2a44",
+                    "#e5e7eb"
+                ],
+                borderWidth:0
             }]
         },
+
         options:{
+            responsive:true,
+            maintainAspectRatio:false,
             cutout:"70%",
+            animation:false,
             plugins:{
                 legend:{display:false}
             }
         }
+
     });
 
 }
-
 
 ////////////////////////////////////////////////////////////
 // CREAR GRÁFICO DE VEHÍCULOS
