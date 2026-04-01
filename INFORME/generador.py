@@ -9,7 +9,6 @@ import os
 import re
 import unicodedata
 
-
 # =========================================================
 # FUNCION: NORMALIZAR TEXTO
 # Elimina tildes, convierte a minúsculas y limpia caracteres
@@ -172,8 +171,7 @@ def elegir_articulo(transporte, items):
 
 
 # =========================================================
-# BUSQUEDA AUTOMATICA DE ARCHIVOS EXCEL
-# Carpeta /Excel
+# BUSQUEDA AUTOMATICA DE ARCHIVOS EXCEL Carpeta /Excel
 # =========================================================
 
 carpeta_excels = os.path.join(os.path.dirname(__file__), "Excel")
@@ -194,6 +192,36 @@ print("Archivos detectados:", len(archivos_excel))
 for a in archivos_excel:
     print(" -", a)
 
+
+# =========================================================
+# PARÁMETROS DE FILTRADO (FECHAS)
+# =========================================================
+
+import sys
+from datetime import datetime
+
+fecha_desde = None
+fecha_hasta = None
+
+# Leer parámetros de línea de comando
+if len(sys.argv) > 1:
+    fecha_desde = sys.argv[1]
+if len(sys.argv) > 2:
+    fecha_hasta = sys.argv[2]
+
+print("=" * 60)
+print("FILTRO DE FECHAS")
+print("=" * 60)
+
+if fecha_desde:
+    print(f"Desde: {fecha_desde}")
+if fecha_hasta:
+    print(f"Hasta: {fecha_hasta}")
+
+if not fecha_desde and not fecha_hasta:
+    print("SIN FILTRO (se procesarán TODOS los datos)")
+
+print("=" * 60 + "\n")
 
 # =========================================================
 # LECTURA DE ARCHIVOS EXCEL
@@ -252,7 +280,42 @@ if not dfs:
 
 df = pd.concat(dfs, ignore_index=True)
 
-print("TOTAL FINAL DF:", df.shape[0])
+print("TOTAL FINAL DF (SIN FILTRO):", df.shape[0])
+
+# =========================================================
+# APLICAR FILTRO DE FECHAS (OPCIONAL)
+# =========================================================
+
+if fecha_desde or fecha_hasta:
+
+    try:
+
+        if fecha_desde:
+            fecha_desde_dt = pd.to_datetime(fecha_desde, format="%Y-%m-%d")
+        else:
+            fecha_desde_dt = pd.to_datetime("1900-01-01")
+
+        if fecha_hasta:
+            fecha_hasta_dt = pd.to_datetime(fecha_hasta, format="%Y-%m-%d")
+        else:
+            fecha_hasta_dt = pd.to_datetime("2099-12-31")
+
+        df["FECHA_TEMP"] = pd.to_datetime(df["FECHA"], format="%Y-%m-%d", errors="coerce")
+
+        df_original_rows = df.shape[0]
+
+        df = df[(df["FECHA_TEMP"] >= fecha_desde_dt) & (df["FECHA_TEMP"] <= fecha_hasta_dt)]
+
+        df = df.drop("FECHA_TEMP", axis=1)
+
+        print(f"Filtro de fechas aplicado: {df_original_rows} → {df.shape[0]} registros")
+
+    except Exception as e:
+
+        print(f"⚠ Error al aplicar filtro de fechas: {e}")
+
+print(f"DF FINAL A PROCESAR: {df.shape[0]} filas\n")
+
 
 
 # =========================================================
@@ -283,6 +346,9 @@ incidencias_sustancias = 0
 retenciones_alcoholemia = 0
 retenciones_sustancias = 0
 
+print("\n--- DEBUG TRANSPORTE ---")
+print(df["TRANSPORTE"].value_counts(dropna=False).head(20))
+print("------------------------\n")
 
 for _, fila in df.iterrows():
 
@@ -299,8 +365,8 @@ for _, fila in df.iterrows():
     latitud = convertir_dms_a_decimal(fila.get("LATITUD"))
     longitud = convertir_dms_a_decimal(fila.get("LONGITUD"))
 
-    transporte = str(fila.get("TRANSPORTE", ""))
-    texto_transporte = transporte.lower()
+    # NORMALIZACIÓN CLAVE
+    transporte = str(fila.get("TRANSPORTE", "")).strip().upper()
 
     articulo_filtrado = elegir_articulo(transporte, items_infraccion)
 
@@ -319,18 +385,19 @@ for _, fila in df.iterrows():
 
     es_retencion = retiene in ["SI", "SÍ"]
 
-    # CONTADORES (una sola vez por fila)
-
-    if "carg" in texto_transporte:
-        total_cargas += 1
-
-    if "pasaj" in texto_transporte:
-        total_pasajeros += 1
-
+    # CONTADOR DE RETENCIONES
     if es_retencion:
         total_retenciones += 1
 
-    # REGISTROS (uno por dominio válido)
+    # CONTADOR DE CARGAS Y PASAJEROS
+    if transporte == "CA":
+        total_cargas += len(dominios_validos)
+    elif transporte == "PA":
+        total_pasajeros += len(dominios_validos)
+
+    # =========================
+    # REGISTROS (uno por dominio)
+    # =========================
 
     for dominio in dominios_validos:
 
@@ -350,7 +417,7 @@ for _, fila in df.iterrows():
         })
 
         # =====================
-        # INCIDENCIAS
+        # INCIDENCIAS (UNA SOLA VEZ)
         # =====================
 
         if tipo_incidencia:
@@ -387,40 +454,6 @@ for _, fila in df.iterrows():
                     retenciones_sustancias += 1
 
 
-        # =====================
-        # INCIDENCIAS
-        # =====================
-
-        if tipo_incidencia:
-
-            detalle = {
-                "fecha": fecha,
-                "regional": regional,
-                "lugar": lugar,
-                "dominio": dominio,
-                "latitud": latitud,
-                "longitud": longitud,
-                "tipo": tipo_incidencia,
-                "fuente": fuente,
-                "acta_obs": acta,
-                "retiene": es_retencion
-            }
-
-            detalles_incidencias.append(detalle)
-
-            if tipo_incidencia == "ALCOHOLEMIA":
-
-                incidencias_alcoholemia += 1
-
-                if es_retencion:
-                    retenciones_alcoholemia += 1
-
-            elif tipo_incidencia == "SUSTANCIA":
-
-                incidencias_sustancias += 1
-
-                if es_retencion:
-                    retenciones_sustancias += 1
 # =========================================================
 # DEBUG FINAL (ESTO ES LO IMPORTANTE)
 # =========================================================
@@ -471,9 +504,35 @@ salida = {
 
         "total_registros": len(registros),
 
+        "total_cargas": total_cargas,
+
+        "total_pasajeros": total_pasajeros,
+
+        "total_retenciones": total_retenciones,
+
         "registros_con_incidencia": len(detalles_incidencias),
 
         "fecha_generacion": pd.Timestamp.now().isoformat()
+
+    },
+
+    "actas": {
+
+        "total": sum(1 for r in registros if r.get("articulo")),
+
+        "cargas": sum(1 for r in registros if r.get("transporte") == "CA" and r.get("articulo")),
+
+        "pasajeros": sum(1 for r in registros if r.get("transporte") == "PA" and r.get("articulo"))
+
+    },
+
+    "retenciones": {
+
+        "total": total_retenciones,
+
+        "cargas": sum(1 for r in registros if r.get("transporte") == "CA" and r.get("retiene") == "SI"),
+
+        "pasajeros": sum(1 for r in registros if r.get("transporte") == "PA" and r.get("retiene") == "SI")
 
     }
 
@@ -496,9 +555,22 @@ with open(datos_json_path, "w", encoding="utf-8") as f:
 # =========================================================
 
 print("\n" + "=" * 60)
-
 print("✓ datos.json generado exitosamente")
-
 print(f"Archivo: {datos_json_path}")
 
+if fecha_desde or fecha_hasta:
+    print("\n📅 FILTRO DE FECHAS APLICADO:")
+    if fecha_desde:
+        print(f"   Desde: {fecha_desde}")
+    if fecha_hasta:
+        print(f"   Hasta: {fecha_hasta}")
+
+print("\n📊 RESUMEN DE DATOS:")
+print(f"   Vehículos Controlados: {len(registros):,}")
+print(f"   - Cargas: {total_cargas:,}")
+print(f"   - Pasajeros: {total_pasajeros:,}")
+print(f"   Actas: {sum(1 for r in registros if r.get('articulo'))}")
+print(f"   Retenciones: {total_retenciones}")
+print(f"   Incidencias Alcoholemia: {incidencias_alcoholemia}")
+print(f"   Incidencias Sustancias: {incidencias_sustancias}")
 print("=" * 60)

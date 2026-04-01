@@ -6,38 +6,21 @@
     <title>imagen</title>
     <meta name="author" content="Darío David Molina">
     <link rel="stylesheet" href="style.css">
-
-
-<!-- === ESTE ID ENVUELVE TODO PARA EL BUTTON PDF (DESCARGA) === -->
-<div id="informe">informe</div>
+</head>
 
 <body>
+<!-- === ESTE ID ENVUELVE TODO PARA EL BUTTON PDF (DESCARGA) === -->
+<div id="informe">
 
     <!-- === HEADER - (ENCABEZADO PRINCIPAL) === -->
     <div class="header">
-        <div class="header-top">
-            <div class="header-logos">
-                <div class="logo-section">
-                    <div class="logo-item">
-                        <div class="logo-placeholder"></div>
-                        <div class="encabezado">
-                            <img src="IMAGENES/logo_secretaría_blanco.png" alt="Ministerio de Economía"  style="width:400px; height:auto;">
-                            <img src="IMAGENES/logo CNRT blanco.png" alt="CNRT" style="width:200px; height:auto;">
-                        </div>
-                    </div>
-                    <div class="logo-item">
-                        <div class="logo-placeholder"></div>
-                        <div class="logo-text">
-                        </div>
-                    </div>
-                </div>
-                <div class="logo-cnrt">
-                </div>
-            </div>
+        <div class="header-logos">
+            <img src="IMAGENES/logo_secretaría_blanco.png" alt="Ministerio de Economía" class="logo-ministerio">
+            <img src="IMAGENES/logo CNRT blanco.png" alt="CNRT" class="logo-cnrt">
         </div>
-        <h1>Resumen Plan Verano</h1>
+        <h1>Resumen Operativo</h1>
         
-        <p>Controles realizados con PDA.</p>
+        <p>Análisis de Resultado</p>
 
         <!-- === Boton de fechas y botón Generar Informe === -->
         <div class="container-filtro">
@@ -77,61 +60,38 @@
 
     <div class="vc-contenido">
 
-        <!-- IZQUIERDA -->
-        <div class="vc-izquierda">
-            <div class="vc-periodo">
-                Mediciones realizadas en función de los indicadores
+        <!-- BARRA HORIZONTAL -->
+        <div class="vc-barra-horizontal">
+            <div class="vc-barra-item cargas" style="flex-basis: 65%;">
+                <div class="vc-barra-icono"><img src="IMAGENES/camion_azul.png" alt="width="80" height="80""></div>
+                <div class="vc-barra-label">Cargas</div>
+                <div class="vc-barra-porcentaje" id="barra_cargas_pct">65%</div>
             </div>
-
-            <!-- BARRA -->
-
-            <div class="vc-barra-fondo">
-    <div class="vc-barra-color cargas" id="barra_cargas">
-        65%
-    </div>
-</div>
-
-<div class="vc-barra-fondo">
-    <div class="vc-barra-color pasajeros" id="barra_pasajeros">
-        35%
-    </div>
-</div>
-
-            <div class="vc-numeros">
-
-                <span id="vc_cargas">000</span> un.
-                &nbsp;&nbsp;&nbsp;
-                <span id="vc_pasajeros">000</span> un.
-
+            <div class="vc-barra-item pasajeros" style="flex-basis: 35%;">
+                <div class="vc-barra-icono"><img src="IMAGENES/micro_azul.png" alt="width="80" height="80""></div>
+                <div class="vc-barra-label">Pasajeros</div>
+                <div class="vc-barra-porcentaje" id="barra_pasajeros_pct">35%</div>
             </div>
-
         </div>
 
-
-        <!-- DERECHA -->
-
-        <div class="vc-grafico">
-
-            <div class="vc-grafico">
-                <div class="grafico-mini"></div>
-                <canvas id="grafico-vc"></canvas>
-
-                <div class="vc-centro">
-
-                    <div id="vc_total" class="vc-total">
-                        0
-                    </div>
-
-                    <div class="vc-sub">
-                        Total VC 100%
-                    </div>
-
-                </div>
-
+        <!-- ACTAS DEBAJO DE LA BARRA -->
+        <div class="vc-actas-barra">
+            <div class="vc-acta-item">
+                <span class="vc-acta-icono">➤</span>
+                <span id="vc_actas_cargas">36</span> Actas
             </div>
+            <div class="vc-acta-item">
+                <span class="vc-acta-icono">➤</span>
+                <span id="vc_actas_pasajeros">94</span> Actas
+            </div>
+        </div>
 
-
-            <div class="vc-detalles">
+        <!-- GRÁFICO DONUT CENTRADO -->
+        <div class="vc-grafico-contenedor">
+            <canvas id="grafico-vc"></canvas>
+            <div class="vc-centro">
+                <div id="vc_total" class="vc-total">0</div>
+                <div class="vc-sub">Total VC 100%</div>
             </div>
         </div>
     </div>
@@ -140,86 +100,65 @@
 </div>
 
         <!-- === SECCION DE ACTAS LABRADAS === -->
-
-        <div class="seccion-titulo">Actas labradas</div>
-        
         <!-- === ACTAS LABRADAS === -->
-        <div class="control-item">
+        <div class="actas-bloque">
 
-            <div class="item-icon">
-                <img src="IMAGENES/actas_PDA_azul.png" alt="Actas Labradas" width="200" height="210">
-                <div class="item-numero" id="actas_total">00</div>
-            </div>
+            <div class="actas-titulo">Actas labradas</div>
 
-            
-            <div class="item-detalles">
-
-                <!-- === CARGAS (ACTAS LABRADAS) === -->
-                <div class="detalle">
-                    <div class="detalle-label">Trasporte de Cargas</div>
-                    <img src="IMAGENES/Actas_trans_cargas_azul.png" width="100" height="90">
-                    <div class="detalle-valor">000</div>
-                    <div class="detalle-porcentaje">000%</div>
-                    <div style="margin-top: 10px;">
-                        <span class="organismo gftau">000 (00%)</span>
-                        <span class="organismo gftau">000 (00%)</span>
-                    </div>
-
-                    <!-- GRAFICO -->
-                    <div class="grafico-mini">
-                    <canvas id="grafico-actas"></canvas>
-                    </div>
-
+            <!-- BARRA HORIZONTAL -->
+            <div class="actas-barra-horizontal">
+                <div class="actas-barra-item cargas" style="flex-basis: 65%;">
+                    <div class="actas-barra-icono"><img src="IMAGENES/camion_azul.png" alt="width="80" height="80""></div>
+                    <div class="actas-barra-label">Cargas</div>
+                    <div class="actas-barra-porcentaje" id="actas_cargas_pct">65%</div>
                 </div>
-                <div class="detalle">
-                    <div class="detalle-label">Trasporte de Pasajeros</div>
-                    <!-- GRAFICO -->
-                    <div class="grafico-mini">
-                    <canvas id="grafico-pasajeros"></canvas>
-                    </div>
-
-                    <img src="IMAGENES/Actas_trans_pas_azul.png" width="100" height="90">
-                    <div class="detalle-valor">000</div>
-                    <div class="detalle-porcentaje">000%</div>
-                    <div style="margin-top: 10px;">
-                        <span class="organismo sfdr">000 (00%)</span>
-                        <span class="organismo sfdr">000 (00%)</span>
-                    </div>
+                <div class="actas-barra-item pasajeros" style="flex-basis: 35%;">
+                    <div class="actas-barra-icono"><img src="IMAGENES/micro_azul.png" alt="width="80" height="80""></div>
+                    <div class="actas-barra-label">Pasajeros</div>
+                    <div class="actas-barra-porcentaje" id="actas_pasajeros_pct">35%</div>
                 </div>
             </div>
+
+            <!-- GRÁFICO DONUT CENTRADO -->
+            <div class="actas-grafico-contenedor">
+                <canvas id="grafico-actas"></canvas>
+                <div class="actas-centro">
+                    <div id="actas_total" class="actas-total">0</div>
+                    <div class="actas-sub">Total Actas 100%</div>
+                </div>
+            </div>
+
         </div>
 
         <!-- === Sección - Retenciones === -->
-        <div class="seccion-titulo">Retenciones</div>
-        
         <!-- === Retenciones === -->
-        <div class="control-item">
-            <div class="item-icon">
-                <img src="IMAGENES/retencion_PDA_azul.png" alt="Retenciones" width="200" height="210">
-                <div class="item-numero" id="ret_total">--</div>
-            </div>
-            <div class="item-detalles">
-                <div class="detalle">
-                    <img src="IMAGENES/RETENIDOS_trans_cargas_azul.png" width="100" height="90">
-                    <div class="detalle-label">GFTAU</div>
-                    <div class="detalle-valor">00</div>
-                    <div class="detalle-porcentaje">000%</div>
-                    <div style="margin-top: 10px;">
-                        <span class="organismo gftau">000 (00%)</span>
-                        <span class="organismo gftau">000 (00%)</span>
-                    </div>
+        <div class="retenciones-bloque">
+
+            <div class="retenciones-titulo">Retenciones</div>
+
+            <!-- BARRA HORIZONTAL -->
+            <div class="retenciones-barra-horizontal">
+                <div class="retenciones-barra-item cargas" style="flex-basis: 65%;">
+                    <div class="retenciones-barra-icono"><img src="IMAGENES/camion_azul.png" alt="width="80" height="80""></div>
+                    <div class="retenciones-barra-label">Cargas</div>
+                    <div class="retenciones-barra-porcentaje" id="retenciones_cargas_pct">65%</div>
                 </div>
-                <div class="detalle">
-                    <img src="IMAGENES/RETENIDOS_trans_pas_azul.png" width="100" height="90">
-                    <div class="detalle-label">SFDR</div>
-                    <div class="detalle-valor">00</div>
-                    <div class="detalle-porcentaje">000%</div>
-                    <div style="margin-top: 10px;">
-                        <span class="organismo sfdr">000 (00%)</span>
-                        <span class="organismo sfdr">000 (00%)</span>
-                    </div>
+                <div class="retenciones-barra-item pasajeros" style="flex-basis: 35%;">
+                    <div class="retenciones-barra-icono"><img src="IMAGENES/micro_azul.png" alt="width="80" height="80""></div>
+                    <div class="retenciones-barra-label">Pasajeros</div>
+                    <div class="retenciones-barra-porcentaje" id="retenciones_pasajeros_pct">35%</div>
                 </div>
             </div>
+
+            <!-- GRÁFICO DONUT CENTRADO -->
+            <div class="retenciones-grafico-contenedor">
+                <canvas id="grafico-retenciones"></canvas>
+                <div class="retenciones-centro">
+                    <div id="ret_total" class="retenciones-total">0</div>
+                    <div class="retenciones-sub">Total Retenciones 100%</div>
+                </div>
+            </div>
+
         </div>
 
         <!-- === Sección - Conductores Desafectados 2 cajas) === -->
@@ -463,21 +402,219 @@
         </div>
 
 
-        <!-- GRÁFICO DE BARRAS 1: VEHÍCULOS CONTROLADOS, ACTAS LABRADAS Y RETENCIONES -->
-        
-        <div class="grafico-barras">
-            <h3>Vehículos controlados, actas labradas y retenciones</h3>
-            <canvas id="graficoRegiones"></canvas>
-        </div>
-  
+        <!-- PRINCIPALES MOTIVOS DE INFRACCIÓN - DASHBOARD -->
+        <div class="principal-infracciones">
+            <h2 class="principal-infracciones-titulo">▸ Principales Motivos de Infracción sobre el total de actas</h2>
+            
+            <div class="principal-infracciones-contenedor">
+                <!-- COLUMNA IZQUIERDA: BARRAS -->
+                <div class="principal-infracciones-columna-izq">
+                    
+                    <!-- SECCION CARGAS -->
+                    <div class="principal-infracciones-seccion">
+                        <div class="principal-infracciones-header">
+                            <div class="principal-infracciones-icono">
+                                <img src="IMAGENES/camion_azul.png" alt="Cargas">
+                            </div>
+                            <div class="principal-infracciones-info">
+                                <h3 class="principal-infracciones-titulo-seccion">▸ Cargas</h3>
+                                <p class="principal-infracciones-subtitulo">325 actas (55%)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principal-infracciones-barras cargas">
+                            <!-- BARRA 1 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">43% - 141</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 43%; background: #1a2a3d;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Transporte de Cargas Grales. sin R.T.O.</div>
+                            </div>
+                            
+                            <!-- BARRA 2 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">25% - 82</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 25%; background: #2d3e52;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Ley Límites Nacional de Conducir Habilitante</div>
+                            </div>
+                            
+                            <!-- BARRA 3 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">10% - 31</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 10%; background: #47658e;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Registrador en Cargas Peligrosas (Tachogrado)</div>
+                            </div>
+                            
+                            <!-- BARRA 4 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">8% - 30</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 8%; background: #6a8ba8;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Cartas de Porte</div>
+                            </div>
+                            
+                            <!-- BARRA 5 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">2% - 8</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 2%; background: #8fa8c4;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Descanso ante la autoridad de control</div>
+                            </div>
+                            
+                            <!-- BARRA 6 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">2% - 7</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 2%; background: #a6b9d4;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Transporte sin seguro</div>
+                            </div>
+                            
+                            <!-- BARRA 7 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">2% - 5</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 2%; background: #bccae4;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Trans. de Cargas Peligrosas sin rotulado correcto</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SECCION PASAJEROS -->
+                    <div class="principal-infracciones-seccion">
+                        <div class="principal-infracciones-header">
+                            <div class="principal-infracciones-icono">
+                                <img src="IMAGENES/micro_azul.png" alt="Pasajeros">
+                            </div>
+                            <div class="principal-infracciones-info">
+                                <h3 class="principal-infracciones-titulo-seccion">▸ Pasajeros</h3>
+                                <p class="principal-infracciones-subtitulo">262 actas (42%)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="principal-infracciones-barras pasajeros">
+                            <!-- BARRA 1 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">47% - 124</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 47%; background: #7e7f93;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Deficiencias mecánicas, de carrocería o instrumental</div>
+                            </div>
+                            
+                            <!-- BARRA 2 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">16% - 41</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 16%; background: #969aaa;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Falta de documentación de servicio - DUT / Lss De Pas</div>
+                            </div>
+                            
+                            <!-- BARRA 3 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">10% - 27</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 10%; background: #aeb1bc;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Libretas de trabajo</div>
+                            </div>
+                            
+                            <!-- BARRA 4 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">7% - 19</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 7%; background: #c6c8d2;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Prestar servicios con vehículos desafectados</div>
+                            </div>
+                            
+                            <!-- BARRA 5 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">9% - 12</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 9%; background: #dddee8;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Incumplir frecuencia en Servicio Público</div>
+                            </div>
+                            
+                            <!-- BARRA 6 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">3% - 9</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 3%; background: #e5e6f0;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Falta de documentación obligatoria</div>
+                            </div>
+                            
+                            <!-- BARRA 7 -->
+                            <div class="barra-horizontal-fila">
+                                <div class="barra-datos">
+                                    <div class="barra-porcentaje">2% - 4</div>
+                                    <div class="barra-contenedor">
+                                        <div class="barra-fill" style="width: 2%; background: #eeeff8;"></div>
+                                    </div>
+                                </div>
+                                <div class="barra-descripcion">Incumplir condiciones de higiene en el vehículo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- COLUMNA DERECHA: GRÁFICO DONUT -->
+                <div class="principal-infracciones-columna-der">
+                    <div class="principal-infracciones-grafico-contenedor">
+                        <canvas id="graficoInfracciones"></canvas>
+                        <div class="principal-infracciones-total">
+                            <div class="principal-infracciones-total-numero">587</div>
+                            <div class="principal-infracciones-total-label">Total Actas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NOTA AL PIE -->
+            <div class="principal-infracciones-nota">
+                <p><strong>Nota de infracciones determinadas en el Régimen de Penalidades.</strong><br>
+                Decreto 1035/2002 y modificatorias para transporte de cargas.<br>
+                Decreto 1356/1988 y modificatorias para transporte de pasajeros.</p>
+            </div>
         </div>
 
-        <!-- GRÁFICO DE BARRAS 2: ACTAS LABRADAS Y RETENCIONES (PORCENTAJES) -->
-        <div class="grafico-barras">
-            <h3>Actas labradas sobre Vehículos controlados y Retenciones sobre actas labradas</h3>
-            <p style="margin-bottom: 30px;"></p>
-            
-            
         </div>
 
 
@@ -524,7 +661,7 @@
                 <span id="icono-expandir">▼</span>
             </button>
             
-            <div id="contenedor-mapa" class="contenedor-mapa-oculto">
+            <div id="contenedor-mapa" class="contenedor-mapa-visible">
                 <div class="filtros-mapa">
                     <div class="grupo-filtro">
                         <label for="filtro-region">Región:</label>
@@ -556,10 +693,7 @@
                 <div class="area-mapa">
 
     <div class="mapa-regiones-contenedor">
-
-        <img src="IMAGENES/CNRTmaparegiones.png" class="mapa-regiones-img">
-
-    </div>
+        <img src="IMAGENES/CNRTmaparegiones.png" class="mapa-regiones-img" style="width: 60%; height: auto; display: block;">
 
 </div>
 
@@ -581,8 +715,8 @@
                 , Subdelegación Fiscalización de Delegaciones Regionales</p>
             <p>&copy; 2026 CNRT - Control del Transporte</p>
         </div>
-    </div>
 
+</div>
 
 <script>
 
@@ -721,6 +855,7 @@ async function generarInforme() {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="actualizar_tabla_regiones.js"></script>
 
     <script>
 
@@ -749,35 +884,68 @@ async function cargarDatos() {
         // VEHICULOS CONTROLADOS
         //////////////////////////////////////////////////////
 
-        if(document.getElementById("vc_total"))
-            document.getElementById("vc_total").textContent =
-            (data.metadata?.total_registros ?? 0).toLocaleString("es-AR");
+        const cargas = data.metadata?.total_cargas ?? 0;
+        const pasajeros = data.metadata?.total_pasajeros ?? 0;
+        const totalVC = cargas + pasajeros;
 
+        if(document.getElementById("vc_total"))
+            document.getElementById("vc_total").textContent = totalVC.toLocaleString("es-AR");
+
+        // Calcular porcentajes
+        const porcCargas = totalVC > 0 ? Math.round((cargas / totalVC) * 100) : 0;
+        const porcPasajeros = totalVC > 0 ? Math.round((pasajeros / totalVC) * 100) : 0;
+
+        if(document.getElementById("barra_cargas_pct"))
+            document.getElementById("barra_cargas_pct").textContent = porcCargas + "%";
+        if(document.getElementById("barra_pasajeros_pct"))
+            document.getElementById("barra_pasajeros_pct").textContent = porcPasajeros + "%";
+
+        // Actualizar actas por tipo
+        const actasCargas = data.actas?.cargas ?? 0;
+        const actasPasajeros = data.actas?.pasajeros ?? 0;
+
+        if(document.getElementById("vc_actas_cargas"))
+            document.getElementById("vc_actas_cargas").textContent = actasCargas;
+        if(document.getElementById("vc_actas_pasajeros"))
+            document.getElementById("vc_actas_pasajeros").textContent = actasPasajeros;
 
         //////////////////////////////////////////////////////
         // ACTAS
         //////////////////////////////////////////////////////
 
+        const totalActas = data.actas?.total ?? 0;
+
         if(document.getElementById("actas_total"))
-            document.getElementById("actas_total").textContent =
-            (data.actas?.total ?? 0).toLocaleString("es-AR");
+            document.getElementById("actas_total").textContent = totalActas.toLocaleString("es-AR");
 
-        if(document.getElementById("actas_gftau"))
-            document.getElementById("actas_gftau").textContent =
-            (data.actas?.gftau ?? 0).toLocaleString("es-AR");
+        // Porcentajes de actas
+        const porcActasCargas = totalActas > 0 ? Math.round((actasCargas / totalActas) * 100) : 0;
+        const porcActasPasajeros = totalActas > 0 ? Math.round((actasPasajeros / totalActas) * 100) : 0;
 
-        if(document.getElementById("actas_sfdr"))
-            document.getElementById("actas_sfdr").textContent =
-            (data.actas?.sfdr ?? 0).toLocaleString("es-AR");
+        if(document.getElementById("actas_cargas_pct"))
+            document.getElementById("actas_cargas_pct").textContent = porcActasCargas + "%";
+        if(document.getElementById("actas_pasajeros_pct"))
+            document.getElementById("actas_pasajeros_pct").textContent = porcActasPasajeros + "%";
 
         //////////////////////////////////////////////////////
         // RETENCIONES
         //////////////////////////////////////////////////////
 
-        if(document.getElementById("ret_total"))
-            document.getElementById("ret_total").textContent =
-            (data.retenciones?.total ?? 0).toLocaleString("es-AR");
+        const totalRetenciones = data.retenciones?.total ?? 0;
+        const retencionesCargas = data.retenciones?.cargas ?? 0;
+        const retencionesPasajeros = data.retenciones?.pasajeros ?? 0;
 
+        if(document.getElementById("ret_total"))
+            document.getElementById("ret_total").textContent = totalRetenciones.toLocaleString("es-AR");
+
+        // Porcentajes de retenciones
+        const porcRetCargas = totalRetenciones > 0 ? Math.round((retencionesCargas / totalRetenciones) * 100) : 0;
+        const porcRetPasajeros = totalRetenciones > 0 ? Math.round((retencionesPasajeros / totalRetenciones) * 100) : 0;
+
+        if(document.getElementById("retenciones_cargas_pct"))
+            document.getElementById("retenciones_cargas_pct").textContent = porcRetCargas + "%";
+        if(document.getElementById("retenciones_pasajeros_pct"))
+            document.getElementById("retenciones_pasajeros_pct").textContent = porcRetPasajeros + "%";
 
         //////////////////////////////////////////////////////
         // INCIDENCIAS
@@ -801,11 +969,6 @@ async function cargarDatos() {
             document.getElementById("retSus").textContent =
             incidencias.retenciones_sustancias ?? 0;
 
-
-        //////////////////////////////////////////////////////
-        // DUPLICADOS VISUALES (SI EXISTEN)
-        //////////////////////////////////////////////////////
-
         if(document.getElementById("alc_pos"))
             document.getElementById("alc_pos").textContent =
             incidencias.alcoholemia_positiva ?? 0;
@@ -822,19 +985,11 @@ async function cargarDatos() {
             document.getElementById("sus_ret").textContent =
             incidencias.retenciones_sustancias ?? 0;
 
-        // Crear gráfico de vehículos
+        // Crear gráficos
         crearGraficoVehiculos(data);
-
-        // =========================
-        // CREAR DONUT VC
-        // =========================
-
-        const cargas = data.metadata?.total_cargas ?? 0;
-        const pasajeros = data.metadata?.total_pasajeros ?? 0;
-
-        
-
-        crearGraficoVC(cargas, cargas + pasajeros);
+        crearGraficoVC(cargas, totalVC);
+        crearGraficoActas(actasCargas, totalActas);
+        crearGraficoRetenciones(retencionesCargas, totalRetenciones);
 
     }
 
@@ -959,26 +1114,38 @@ function crearGraficoVehiculos(data){
 // GRAFICO DONUT ACTAS
 ////////////////////////////////////////////////////////////
 
-function crearGraficoActas(){
+let graficoActas = null;
+
+function crearGraficoActas(cargas = 0, total = 100){
 
 const ctx = document.getElementById('grafico-actas');
 
 if(!ctx) return;
 
-new Chart(ctx,{
+const pasajeros = Math.max(total - cargas, 0);
+
+// Destruir si ya existe
+if(graficoActas) {
+    graficoActas.destroy();
+}
+
+graficoActas = new Chart(ctx,{
 type:'doughnut',
 data:{
 labels:['Cargas','Pasajeros'],
 datasets:[{
-data:[60,40],
+data:[cargas, pasajeros],
 backgroundColor:[
-'#3b415f',
-'#4f6a8c'
+'#1f2a44',
+'#e5e7eb'
 ]
 }]
 },
 options:{
-cutout:'65%',
+responsive:true,
+maintainAspectRatio:false,
+cutout:'70%',
+animation:false,
 plugins:{
 legend:{display:false}
 }
@@ -988,29 +1155,41 @@ legend:{display:false}
 }
 
 ////////////////////////////////////////////////////////////
-// GRAFICO DONUT PASAJEROS
+// GRAFICO DONUT RETENCIONES
 ////////////////////////////////////////////////////////////
 
-function crearGraficoPasajeros(){
+let graficoRetenciones = null;
 
-const ctx = document.getElementById('grafico-pasajeros');
+function crearGraficoRetenciones(cargas = 0, total = 100){
+
+const ctx = document.getElementById('grafico-retenciones');
 
 if(!ctx) return;
 
-new Chart(ctx,{
+const pasajeros = Math.max(total - cargas, 0);
+
+// Destruir si ya existe
+if(graficoRetenciones) {
+    graficoRetenciones.destroy();
+}
+
+graficoRetenciones = new Chart(ctx,{
 type:'doughnut',
 data:{
-labels:['GFTAU','SFDR'],
+labels:['Cargas','Pasajeros'],
 datasets:[{
-data:[70,30],
+data:[cargas, pasajeros],
 backgroundColor:[
-'#3b415f',
-'#f1b51c'
+'#1f2a44',
+'#e5e7eb'
 ]
 }]
 },
 options:{
-cutout:'65%',
+responsive:true,
+maintainAspectRatio:false,
+cutout:'70%',
+animation:false,
 plugins:{
 legend:{display:false}
 }
@@ -1089,27 +1268,92 @@ document.addEventListener("DOMContentLoaded",function(){
     if(typeof cargarDatos === "function")
         cargarDatos();
 
+    // Crear gráfico de infracciones
+    crearGraficoInfracciones();
 
-    // DONUT ACTAS
-    if(typeof crearGraficoActas === "function")
-        crearGraficoActas();
-
-
-    // DONUT PASAJEROS
-    if(typeof crearGraficoPasajeros === "function")
-        crearGraficoPasajeros();
-
-
-    // DONUT VEHICULOS CARGAS
-    if(typeof crearGraficoVCCargas === "function")
-        crearGraficoVCCargas();
-
-
-    // DONUT VEHICULOS PASAJEROS
-    if(typeof crearGraficoVCPasajeros === "function")
-        crearGraficoVCPasajeros();
+    // Las funciones de gráficos se llaman desde cargarDatos()
+    // con los parámetros correctos
 
 });
+
+////////////////////////////////////////////////////////////
+// GRAFICO DONUT - PRINCIPALES INFRACCIONES
+////////////////////////////////////////////////////////////
+let graficoInfracciones = null;
+
+function crearGraficoInfracciones() {
+    const canvas = document.getElementById("graficoInfracciones");
+    
+    if (!canvas) {
+        console.log("Canvas graficoInfracciones no encontrado");
+        return;
+    }
+
+    const ctx = canvas.getContext("2d");
+
+    // Datos: 325 actas cargas + 262 actas pasajeros = 587 total
+    const datosCargas = 325;
+    const datosPasajeros = 262;
+
+    // Destruir si existe
+    if (graficoInfracciones) {
+        graficoInfracciones.destroy();
+    }
+
+    graficoInfracciones = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: ["Cargas", "Pasajeros"],
+            datasets: [{
+                data: [datosCargas, datosPasajeros],
+                backgroundColor: [
+                    "#292a4e",
+                    "#7e7f93"
+                ],
+                borderColor: [
+                    "#ffffff",
+                    "#ffffff"
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: "65%",
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ": " + context.parsed + " actas";
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// =============================
+// FUNCIÓN PARA EXPANDIR/CONTRAER MAPA
+// =============================
+function toggleMapa() {
+    const contenedor = document.getElementById("contenedor-mapa");
+    const icono = document.getElementById("icono-expandir");
+    
+    if (contenedor.classList.contains("contenedor-mapa-oculto")) {
+        contenedor.classList.remove("contenedor-mapa-oculto");
+        contenedor.classList.add("contenedor-mapa-visible");
+        icono.classList.add("icono-rotated");
+    } else {
+        contenedor.classList.add("contenedor-mapa-oculto");
+        contenedor.classList.remove("contenedor-mapa-visible");
+        icono.classList.remove("icono-rotated");
+    }
+}
 
 // =============================
 // SCRIPT PARA DESCARGAR EL INFORME EN PDF

@@ -64,140 +64,344 @@ button:hover{
 
 .vc-bloque{
     background:#f2f2f2;
-    padding:20px;
+    padding:30px;
     margin-top:20px;
     border-radius:6px;
     color:#1f2a44;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+    width: 100%;  /* 🔥 Ocupar todo el ancho disponible */
 }
 
 .vc-titulo{
     font-size:32px;
     font-weight:bold;
-    margin-bottom:20px;
+    margin-bottom:30px;
 }
 
 .vc-contenido{
     display:flex;
-    justify-content:space-between;
-}
-
-
-.vc-izquierda{
-    width:40%;
-}
-
-.vc-periodo{
-    font-size:14px;
-    margin-bottom:10px;
-}
-
-.vc-lista{
-    font-size:14px;
-    margin-bottom:20px;
-}
-
-.vc-barra-fondo{
-    width:300px;
-    height:25px;
-    background:#ddd;
-    position:relative;
-    overflow:hidden;
-}
-
-.vc-barra-color{
-    height:100%;
-    color:white;
-    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
     align-items:center;
-    justify-content:center;
-    font-weight:bold;
-    position:relative;
+    gap:20px;
+    width:100%;
 }
 
-.vc-barra-color::after{
-    content:"";
-    position:absolute;
-    right:-15px;
-    top:0;
-    width:30px;
-    height:100%;
-    background:inherit;
-    transform:skewX(-25deg);
+/* BARRA HORIZONTAL */
+
+.vc-barra-horizontal {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
 }
 
-.cargas{
-    background:#1f2a44;
-    width:65%;
+.vc-barra-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    gap: 8px;
+    position: relative;
 }
 
-.pasajeros{
-    background:#8a8f9a;
-    width:35%;
+.vc-barra-item.cargas {
+    background: #1f2a44;
 }
 
-.vc-numeros{
-    margin-top:10px;
-    font-size:16px;
+.vc-barra-item.pasajeros {
+    background: #8a8f9a;
 }
 
-
-.vc-derecha{
-    width:50%;
-    text-align:center;
+.vc-barra-icono {
+    font-size: 32px;
 }
 
-.vc-grafico{
-    position:relative;
-    width:140px;
-    height:140px;
+.vc-barra-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-#grafico-vc{
-    width:140px !important;
-    height:140px !important;
+.vc-barra-porcentaje {
+    font-size: 24px;
+    font-weight: bold;
 }
 
-.vc-grafico{
-    position:relative;
-    width:300px;
-    height:300px;
-    margin:auto;
+/* ACTAS DEBAJO DE LA BARRA */
+
+.vc-actas-barra {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    font-size: 16px;
+    margin-top: 10px;
+    color: #1f2a44;
 }
 
-.grafico-mini{
-    width:120px;
-    height:120px;
-    position:relative;
+.vc-acta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.grafico-mini canvas{
-    width:100% !important;
-    height:100% !important;
+.vc-acta-icono {
+    font-size: 18px;
+    color: #e6b85f;
 }
 
-.vc-centro{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    text-align:center;
+/* GRÁFICO DONUT CENTRADO */
+
+.vc-grafico-contenedor {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 0 auto;
 }
 
-.vc-grafico canvas{
-    width:300px !important;
-    height:300px !important;
+#grafico-vc {
+    width: 280px !important;
+    height: 280px !important;
 }
 
-.vc-centro{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
+.vc-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
 }
 
-.vc-total{
-    font-size:32px;
-    font-weight:bold;
+.vc-total {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1f2a44;
+}
+
+.vc-sub {
+    font-size: 14px;
+    color: #8a8f9a;
+    margin-top: 5px;
+}
+
+/* ============================= */
+/* ACTAS LABRADAS */
+/* ============================= */
+
+.actas-bloque {
+    background: #f2f2f2;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 6px;
+    color: #1f2a44;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.actas-titulo {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    width: 100%;
+    text-align: left;
+}
+
+.actas-barra-horizontal {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+.actas-barra-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    gap: 8px;
+}
+
+.actas-barra-item.cargas {
+    background: #1f2a44;
+}
+
+.actas-barra-item.pasajeros {
+    background: #8a8f9a;
+}
+
+.actas-barra-icono {
+    font-size: 32px;
+}
+
+.actas-barra-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.actas-barra-porcentaje {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.actas-grafico-contenedor {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 0 auto;
+}
+
+#grafico-actas {
+    width: 280px !important;
+    height: 280px !important;
+}
+
+.actas-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.actas-total {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1f2a44;
+}
+
+.actas-sub {
+    font-size: 14px;
+    color: #8a8f9a;
+    margin-top: 5px;
+}
+
+/* ============================= */
+/* RETENCIONES */
+/* ============================= */
+
+.retenciones-bloque {
+    background: #f2f2f2;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 6px;
+    color: #1f2a44;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.retenciones-titulo {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    width: 100%;
+    text-align: left;
+}
+
+.retenciones-barra-horizontal {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+.retenciones-barra-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    gap: 8px;
+}
+
+.retenciones-barra-item.cargas {
+    background: #1f2a44;
+}
+
+.retenciones-barra-item.pasajeros {
+    background: #8a8f9a;
+}
+
+.retenciones-barra-icono {
+    font-size: 32px;
+}
+
+.retenciones-barra-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.retenciones-barra-porcentaje {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.retenciones-grafico-contenedor {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px auto;
+}
+
+#grafico-retenciones {
+    width: 280px !important;
+    height: 280px !important;
+}
+
+.retenciones-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.retenciones-total {
+    font-size: 48px;
+    font-weight: bold;
+    color: #1f2a44;
+}
+
+.retenciones-sub {
+    font-size: 14px;
+    color: #8a8f9a;
+    margin-top: 5px;
 }
 
 .vc-sub{
@@ -210,105 +414,41 @@ button:hover{
     font-size:16px;
 }
 
-/* === Header (Encabezado principal - N° DE VEHICULOS CONTROLADOS) === */
+/* === Header (Encabezado principal) === */
 .header {
     background: linear-gradient(135deg, #2d2d5f 100%);
     color: #292a4e;
-    padding: 20px;
+    padding: 8px 10px;
     border-bottom: 4px solid #2a2f5a;
     width: 100%;
     box-sizing: border-box;
 }
 
-.header-logos{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    width:100%;
-    margin-bottom:10px;
-}
-
-/* tamaños de logos */
-
-.logo-secretaria{
-    width:520px;
-    height:auto;
-}
-
-.logo-cnrt{
-    width:300px;
-    height:auto;
-}
-
-/* CONTENEDOR DEL ENCABEZADO */
-.encabezado {
-    width: 100%;
-    overflow: hidden;
-}
-
-/* IMAGEN RESPONSIVE */
-.encabezado img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.header-top {
+.header-logos {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 0%;
-    padding-bottom: 0px;
-    border-bottom: 1px solid rgba(47, 47, 90, 1);
+    width: 100%;
+    margin-bottom: 0;
+    padding: 0 5px;
 }
 
-.header-logos img {
-    height: clamp(40px, 5vw, 80px);
+.logo-ministerio {
+    height: 150px;
     width: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-.logo-section {
-    display: flex;
-    gap: 40px;
-}
-
-.logo-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    width:100%;
-    box-sizing:border-box;
-}
-
-.logo-placeholder {
-    width: 120px;
-    height: 50px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.logo-text {
-    font-size: 1em;
-    line-height: 1.2;
+    object-fit: contain;
 }
 
 .logo-cnrt {
-    text-align: right;
-    font-size: 1.2em;
+    height: 75px;
+    width: auto;
+    object-fit: contain;
 }
 
 /* === Título del Header === */
 .header h1 {
     font-size: 2.5em;
+    margin-top: 15px;
     margin-bottom: 10px;
     text-align: center;
     color: #ffffff;
@@ -327,7 +467,7 @@ button:hover{
 .seccion-titulo {
     font-size: 32px;
     font-weight: 700;
-    margin-top: 40px;
+    margin-top: 25px;
     margin-bottom: 20px;
     border-bottom: 3px solid #7e7f93;
     padding-bottom: 8px;
@@ -444,9 +584,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* === Control Item - (Tarjeta resumen: icono + detalles) === */
 .control-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
+    display: block;
+    width: 100%;
     margin-bottom: 30px;
     background: white;
     padding: 20px;
@@ -477,12 +616,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 /* CONTENEDOR PRINCIPAL DEL BLOQUE */
-
-.control-item{
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
 
 /* ===== COLOR SOLO NUMEROS ===== */
 
@@ -895,7 +1028,7 @@ background: #e6b85f;
 }
 
 .mapa-regiones-img{
-    width:400px;   /* tamaño del mapa */
+    width:280px;   /* tamaño del mapa reducido */
     max-width:95%;
     height:auto;
 }
@@ -1064,4 +1197,235 @@ background: #e6b85f;
 #graficoRegiones{
     width:100%;
     height:350px;
+}
+
+/* ====================================================== */
+/* PRINCIPALES MOTIVOS DE INFRACCIÓN - DASHBOARD */
+/* ====================================================== */
+
+.principal-infracciones {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.principal-infracciones-titulo {
+    font-size: 1.4em;
+    color: #2d2d5f;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.principal-infracciones-contenedor {
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* COLUMNA IZQUIERDA - BARRAS */
+.principal-infracciones-columna-izq {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.principal-infracciones-seccion {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 5px solid #292a4e;
+}
+
+.principal-infracciones-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.principal-infracciones-icono {
+    flex-shrink: 0;
+}
+
+.principal-infracciones-icono img {
+    width: 50px;
+    height: auto;
+}
+
+.principal-infracciones-info {
+    flex: 1;
+}
+
+.principal-infracciones-titulo-seccion {
+    margin: 0;
+    font-size: 1.1em;
+    color: #2d2d5f;
+    font-weight: 600;
+}
+
+.principal-infracciones-subtitulo {
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* BARRAS HORIZONTALES */
+.principal-infracciones-barras {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.barra-horizontal-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.barra-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.barra-porcentaje {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: #2d2d5f;
+    min-width: 70px;
+}
+
+.barra-contenedor {
+    width: 100%;
+    height: 18px;
+    background: #e8e8e8;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barra-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.barra-descripcion {
+    font-size: 0.85em;
+    color: #555;
+    line-height: 1.3;
+}
+
+/* Variaciones de color para cargas (más oscuro) */
+.principal-infracciones-barras.cargas .barra-fill {
+    background: linear-gradient(90deg, #1a2a3d, #47658e);
+}
+
+/* Variaciones de color para pasajeros (gris) */
+.principal-infracciones-barras.pasajeros .barra-fill {
+    background: linear-gradient(90deg, #7e7f93, #c9cfe6);
+}
+
+/* COLUMNA DERECHA - GRÁFICO */
+.principal-infracciones-columna-der {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.principal-infracciones-grafico-contenedor {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#graficoInfracciones {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.principal-infracciones-total {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.principal-infracciones-total-numero {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #2d2d5f;
+}
+
+.principal-infracciones-total-label {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* NOTA AL PIE */
+.principal-infracciones-nota {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.8em;
+    color: #666;
+    line-height: 1.5;
+}
+
+.principal-infracciones-nota p {
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .principal-infracciones-contenedor {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .principal-infracciones-columna-der {
+        justify-content: center;
+    }
+
+    .barra-horizontal-fila {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-descripcion {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .principal-infracciones {
+        padding: 20px;
+    }
+
+    .principal-infracciones-titulo {
+        font-size: 1.2em;
+    }
+
+    .principal-infracciones-seccion {
+        border-left-width: 3px;
+    }
+
+    .principal-infracciones-grafico-contenedor {
+        width: 200px;
+        height: 200px;
+    }
+
+    .principal-infracciones-total-numero {
+        font-size: 1.8em;
+    }
 }
