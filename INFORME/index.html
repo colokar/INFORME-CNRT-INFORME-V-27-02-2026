@@ -1112,9 +1112,10 @@ async function generarInforme() {
 
 async function actualizarBarraVC(jsonPath = "datos.json") {
     try {
-        const resp = await fetch(jsonPath, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
+        // Ahora le pide los datos al servidor Flask en lugar de al archivo guardado
+const response = await fetch("http://127.0.0.1:5000/resumen");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
 
         const totalCargas = data.metadata.total_cargas || 0;
         const totalPasajeros = data.metadata.total_pasajeros || 0;
@@ -1165,20 +1166,75 @@ let filtroActualTipo = "TODOS";
 
 
 ////////////////////////////////////////////////////////////
-// CARGAR DATOS DESDE JSON
+// CARGAR DATOS DESDE FLASK (BACKEND)
 ////////////////////////////////////////////////////////////
 
-async function cargarDatos() {
-
+async function actualizarDesdeResumenesPython() {
     try {
+        console.log("Conectando con servidor Flask...");
+        
+        // 1. Pedimos los datos al servidor
+        const response = await fetch("http://127.0.0.1:5000/resumen");
+        if (!response.ok) throw new Error("Flask no responde. ¿Está corriendo generador.py?");
+        
+        const datos = await response.json(); // <--- Usamos 'datos'
+        console.log("Datos frescos recibidos:", datos);
 
-        const response = await fetch("datos.json");
-        const data = await response.json();
+        // ===================================================
+        // 1. NÚMEROS PRINCIPALES (KPIs Superiores)
+        // ===================================================
+        const gen = datos.resumen_general;
+        
+        // Actualizamos los IDs que busca tu HTML
+        if (document.getElementById("vc_total")) 
+            document.getElementById("vc_total").textContent = gen.total_vc.toLocaleString();
+        if (document.getElementById("vc_cargas")) 
+            document.getElementById("vc_cargas").textContent = gen.cargas_vc.toLocaleString();
+        if (document.getElementById("vc_pasajeros")) 
+            document.getElementById("vc_pasajeros").textContent = gen.pasajeros_vc.toLocaleString();
+        if (document.getElementById("ret_count")) 
+            document.getElementById("ret_count").textContent = gen.retenciones.toLocaleString();
 
-        datosGlobales = data;
+        // ===================================================
+        // 2. TABLA DE REGIONES (El desglose)
+        // ===================================================
+        const resumenReg = datos.resumen_por_region;
+        const regiones = ["AMBA", "CEN", "CUY", "NEA", "NOA", "PAT", "COSTA", "BA"];
+        
+        regiones.forEach(region => {
+            const d = resumenReg[region];
+            if (d) {
+                // Función interna para no repetir código
+                const escribir = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = val.toLocaleString();
+                };
+                
+                escribir(`${region}_cargas_vc`, d.cargas.vc);
+                escribir(`${region}_cargas_ret`, d.cargas.ret);
+                escribir(`${region}_pasajeros_vc`, d.pasajeros.vc);
+                escribir(`${region}_pasajeros_ret`, d.pasajeros.ret);
+            }
+        });
 
-        const { resumenPorRegion, totalesGenerales } = calcularResumenRegiones(data.registros);
-        actualizarTablaRegionesDesdeRegistros(resumenPorRegion, totalesGenerales);
+        // ===================================================
+        // 3. LÓGICA DE VEHÍCULOS CONTROLADOS (Para Gráficos)
+        // ===================================================
+        // Aquí usamos 'gen' que ya definimos arriba del resumen_general
+        const n_cargas = gen.cargas_vc;
+        const n_pasajeros = gen.pasajeros_vc;
+        const n_total = gen.total_vc;
+
+        console.log(`Resumen para gráfico: Cargas ${n_cargas}, Pasajeros ${n_pasajeros}`);
+        
+        // Si tenés una función que dibuja el gráfico, llamala acá:
+        // if (typeof dibujarGrafico === "function") dibujarGrafico(n_cargas, n_pasajeros);
+
+    } catch (error) {
+        console.error("❌ Error en la integración:", error);
+        // Opcional: Mostrar alerta visual en el dashboard
+    }
+}
 
         //////////////////////////////////////////////////////
         // VEHICULOS CONTROLADOS

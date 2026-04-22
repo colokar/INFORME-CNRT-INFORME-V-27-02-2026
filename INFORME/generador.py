@@ -1,7 +1,5 @@
-# =========================================================
-# IMPORTACIONES
-# =========================================================
-
+from flask import Flask, jsonify
+from flask_cors import CORS
 import pandas as pd
 import json
 import glob
@@ -9,157 +7,120 @@ import os
 import re
 import unicodedata
 
-# =========================================================
-# FUNCIONES DE PRESENTACIÓN EN CONSOLA
-# =========================================================
+app = Flask(__name__)
+CORS(app)
 
-def titulo(texto):
-    """Imprime un título con separadores de = a ambos lados"""
-    ancho = 68
-    print(f"\n{'=' * ancho}")
-    print(f" {texto}")
-    print(f"{'=' * ancho}\n")
-
-def subtitulo(texto):
-    """Imprime un subtítulo con separadores de --- a ambos lados"""
-    print(f"\n--- {texto} ---\n")
-
-# =========================================================
-# FUNCION: NORMALIZAR TEXTO
-# Elimina tildes, convierte a minúsculas y limpia caracteres
-# =========================================================
-
-def normalizar(t):
-
-    if not t:
-        return ""
-
-    t = str(t).lower()
-
-    t = ''.join(
-        c for c in unicodedata.normalize('NFD', t)
-        if unicodedata.category(c) != 'Mn'
-    )
-
-    t = t.replace("ñ", "n")
-
-    t = re.sub(r"[^a-z0-9+ ]", " ", t)
-
-    t = re.sub(r"\s+", " ", t).strip()
-
-    return t
-
-
-# =========================================================
-# MAPA DE NORMALIZACIÓN DE REGIONES
-# =========================================================
-
+# 1. Mapas de configuración
 mapa_regiones = {
-    "AMBA": [
-        "CNRT-RETIRO",
-        "RETIRO",
-        "CAPITAL FEDERAL",
-        "BUENOS AIRES CAPITAL",
-        "LA PLATA",
-        "LANUS",
-        "LANUS - BUENOS AIRES",
-        "MORON",
-        "MORON - BUENOS AIRES",
-        "LA MATANZA",
-        "SAN ISIDRO",
-        "PILAR",
-        "CAMPANA",
-        "EZEIZA",
-        "AVELLANEDA",
-        "QUILMES",
-        "HURLINGHAM",
-        "ITUZAINGO",
-        "MORENO",
-        "BERAZATEGUI"
-    ],
-    "COSTA": [
-        "MAR DEL PLATA",
-        "BAHIA BLANCA",
-        "NECOCHEA",
-        "COSTA ATLANTICA",
-        "COSTA",
-        "ATLANTICA",
-        "PINAMAR",
-        "MADARIAGA",
-        "VILLA GESELL"
-    ],
-    "CEN": [
-        "CORDOBA",
-        "RIO CUARTO",
-        "RIO CUARTO - CORDOBA",
-        "ROSARIO",
-        "SANTA FE",
-        "PARANA",
-        "ENTRE RIOS",
-        "CENTRO",
-        "GENDARMERIA"
-    ],
-    "CUY": [
-        "MENDOZA",
-        "SAN JUAN",
-        "SAN LUIS"
-    ],
-    "NEA": [
-        "CHACO",
-        "CORRIENTES",
-        "FORMOSA",
-        "MISIONES"
-    ],
-    "NOA": [
-        "JUJUY",
-        "SALTA",
-        "TUCUMAN",
-        "SANTIAGO DEL ESTERO",
-        "CATAMARCA",
-        "LA RIOJA"
-    ],
-    "PAT": [
-        "NEUQUEN",
-        "RIO NEGRO",
-        "CHUBUT",
-        "SANTA CRUZ",
-        "RIO GRANDE - TDF",
-        "TIERRA DEL FUEGO",
-        "USHUAIA",
-        "RIO GALLEGOS",
-        "PATAGONIA"
-    ]
+    "AMBA": ["RETIRO", "CAPITAL FEDERAL", "LA PLATA", "EZEIZA", "MATANZA"],
+    "COSTA": ["MAR DEL PLATA", "BAHIA BLANCA", "NECOCHEA"],
+    "CEN": ["CORDOBA", "ROSARIO", "SANTA FE"],
+    "CUY": ["MENDOZA", "SAN JUAN", "SAN LUIS"],
+    "NEA": ["CHACO", "CORRIENTES", "FORMOSA", "MISIONES"],
+    "NOA": ["SALTA", "JUJUY", "TUCUMAN"],
+    "PAT": ["NEUQUEN", "CHUBUT", "RIO NEGRO", "SANTA CRUZ"]
 }
 
-# Diccionario provincia → región
-provincia_a_region = {
-    "BUENOS AIRES": "AMBA",
-    "CAPITAL FEDERAL": "AMBA",
-    "CABA": "AMBA",
-    "CORDOBA": "CEN",
-    "SANTA FE": "CEN",
-    "ENTRE RIOS": "CEN",
-    "JUJUY": "NOA",
-    "SALTA": "NOA",
-    "TUCUMAN": "NOA",
-    "SANTIAGO DEL ESTERO": "NOA",
-    "CATAMARCA": "NOA",
-    "LA RIOJA": "NOA",
-    "CHACO": "NEA",
-    "CORRIENTES": "NEA",
-    "FORMOSA": "NEA",
-    "MISIONES": "NEA",
-    "MENDOZA": "CUY",
-    "SAN JUAN": "CUY",
-    "SAN LUIS": "CUY",
-    "NEUQUEN": "PAT",
-    "RIO NEGRO": "PAT",
-    "CHUBUT": "PAT",
-    "SANTA CRUZ": "PAT",
-    "TIERRA DEL FUEGO": "PAT",
-    "ANTARTIDA E ISLAS DEL ATLANTICO SUR": "PAT"
-}
+# 2. Funciones de limpieza (Mantenlas igual)
+def normalizar(t):
+    if not t: return ""
+    t = str(t).lower()
+    t = ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn')
+    t = t.replace("ñ", "n")
+    t = re.sub(r"[^a-z0-9+ ]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
+def normalizar_region(valor):
+    texto_norm = normalizar(valor)
+    if not texto_norm: return "SIN_REGION"
+    for region, nombres in mapa_regiones.items():
+        for nombre in nombres:
+            if normalizar(nombre) in texto_norm:
+                return region
+    return "SIN_REGION"
+
+# 3. EL ENDPOINT (Aquí procesamos todo al pedir la web)
+@app.route('/resumen')
+def get_resumen():
+    try:
+        ruta_carpeta = os.path.join(os.path.dirname(__file__), "archivos")
+        archivos = [f for f in glob.glob(os.path.join(ruta_carpeta, "*.xls*")) if "~$" not in f]
+        
+        if not archivos:
+            return jsonify({"error": "No se encontraron archivos en la carpeta /archivos"}), 404
+
+        registros_finales = []
+        # Inicializamos el diccionario de regiones
+        resumen_regiones = {region: {
+            "cargas": {"vc": 0, "actas": 0, "ret": 0},
+            "pasajeros": {"vc": 0, "actas": 0, "ret": 0},
+            "total": {"vc": 0, "actas": 0, "ret": 0}
+        } for region in ["AMBA", "CEN", "CUY", "NEA", "NOA", "PAT", "BA", "COSTA"]}
+
+        for archivo in archivos:
+            # Leemos el Excel
+            df = pd.read_excel(archivo)
+            
+            # Limpiamos los nombres de las columnas por si tienen espacios ocultos
+            df.columns = df.columns.str.strip()
+
+            for _, fila in df.iterrows():
+                # 1. Determinar Tipo (CA o PA) usando la columna 'TRANSPORTE'
+                # Según tu archivo, los valores son 'PA' o 'CA'
+                tipo = str(fila.get("TRANSPORTE", "")).strip().upper()
+                cat = "cargas" if tipo == "CA" else "pasajeros"
+                
+                # 2. Determinar Región
+                val_regional = str(fila.get("REGIONAL", ""))
+                reg_norm = normalizar_region(val_regional) # Asegúrate de tener esta función definida
+                
+                # 3. Determinar Retención
+                val_retiene = str(fila.get("RETIENE", "")).strip().upper()
+                es_ret = (val_retiene == "SI" or val_retiene == "SÍ")
+                
+                # 4. Determinar Acta (Si 'ITEMS INFRACCION' no está vacío)
+                val_items = str(fila.get("ITEMS INFRACCION", "")).strip().upper()
+                tiene_acta = val_items != "" and val_items != "NAN" and val_items != "0" and val_items != "NONE"
+
+                # Guardamos para el conteo general
+                registros_finales.append({
+                    "transporte": tipo,
+                    "retiene": "SI" if es_ret else "NO"
+                })
+
+                # Sumamos a la región correspondiente
+                if reg_norm in resumen_regiones:
+                    # Conteo por categoría (Cargas o Pasajeros)
+                    resumen_regiones[reg_norm][cat]["vc"] += 1
+                    if tiene_acta: resumen_regiones[reg_norm][cat]["actas"] += 1
+                    if es_ret: resumen_regiones[reg_norm][cat]["ret"] += 1
+                    
+                    # Conteo Total de la región
+                    resumen_regiones[reg_norm]["total"]["vc"] += 1
+                    if tiene_acta: resumen_regiones[reg_norm]["total"]["actas"] += 1
+                    if es_ret: resumen_regiones[reg_norm]["total"]["ret"] += 1
+
+        # Estructura final del JSON
+        salida = {
+            "resumen_general": {
+                "total_vc": len(registros_finales),
+                "cargas_vc": sum(1 for r in registros_finales if r["transporte"] == "CA"),
+                "pasajeros_vc": sum(1 for r in registros_finales if r["transporte"] == "PA"),
+                "retenciones": sum(1 for r in registros_finales if r["retiene"] == "SI")
+            },
+            "resumen_por_region": resumen_regiones
+        }
+        return jsonify(salida)
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# =========================================================
+# EJECUCIÓN
+# =========================================================
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
 
 def normalizar_region(valor):
     """Normaliza el valor de REGIONAL y devuelve la región CNRT."""
